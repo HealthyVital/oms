@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VEMAT 2.0 Plan Maestro</title>
+<meta name="claude:search" content="Informe en varias páginas que audita críticamente un prototipo IoT de vigilancia de mosquitos del dengue y propone su rediseño, plan de ejecución, ruta de propiedad intelectual, equipo, indicadores, directorio de aliados, un kit de cartas, un protocolo de estudio piloto, una calculadora de autonomía de batería y propuestas de financiamiento listas para copiar. Abre con un saludo de cumpleaños para el autor. Estilo moderno con los colores de la universidad: azul marino, celeste y tarjetas redondeadas, con el logo institucional. También: plan de negocio, auditoría técnica, hoja de ruta de salud pública.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: plan de acción universitario para salud pública, moderno y sobrio
+   IDEA la identidad de la UTN: azul marino institucional y los puntos celestes de su logo
+   PICTURE curva real de dengue 2025 vs 2026 y la ruta "sensor → vida salvada"
+   COLOUR blanco, azul UTN #1c2f66, celeste #8fb8e6; rojo solo para lo crítico
+   TYPE Manrope 800 + Inter
+   LAYOUT banda azul con logo, pestañas en píldora, tarjetas redondeadas; en móvil todo apilado */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1430);--ink:light-dark(#0f1a33,#eaf0fa);--mute:light-dark(#56627a,#a9b6cf);--panel:light-dark(#f3f6fb,#152049);--steel:light-dark(#dbe3ef,#2a3a6a);--line:light-dark(#1c2f66,#8fb8e6);--navy:#1c2f66;--navy2:#2b4a9b;--sky:#8fb8e6;--brand:light-dark(#1c2f66,#8fb8e6);--fill:light-dark(#1c2f66,#3d5fb8);--skysoft:light-dark(#eaf2fc,#1b2a5c);--red:#e8251a;--redsoft:light-dark(#fde8e6,#4a1d1a);--amber:light-dark(#b86e00,#f0a73a);--ambersoft:light-dark(#fff3de,#45361c);--ok:light-dark(#1d6b45,#5cc493);--shadow:0 1px 2px rgba(16,30,70,.06),0 8px 24px rgba(16,30,70,.07)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Manrope,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0 0 .5em;text-wrap:balance;color:var(--ink)}
+h1{font-size:clamp(30px,4.2vw,48px);font-weight:800}
+h1::after{content:"";display:block;width:56px;height:5px;border-radius:5px;margin-top:16px;background:linear-gradient(90deg,var(--navy2),var(--sky))}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-top:.2em}
+h3{font-size:19px;font-weight:700;margin-top:1.4em}
+h4{font-size:16px;font-weight:700}
+p{max-width:70ch;margin:.4em 0 .9em}
+a{color:var(--brand);text-decoration-color:var(--sky);text-underline-offset:3px}
+code{background:var(--panel);padding:1px 6px;border-radius:6px;font-size:.92em}
+.stripe{height:10px;background:radial-gradient(circle,var(--sky) 3px,transparent 3.6px) 0 50%/18px 10px repeat-x}
+.hero{background:linear-gradient(120deg,#12204a 0%,#1c2f66 45%,#2b4a9b 100%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-30px;width:320px;height:200px;background:radial-gradient(circle,rgba(143,184,230,.55) 5px,transparent 6px) 0 0/26px 26px;opacity:.6;pointer-events:none}
+.hero-in{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding:20px max(5vw,16px)}
+.logo{background:#fff;border-radius:14px;padding:8px 12px;box-shadow:0 6px 18px rgba(0,0,0,.18);flex:none}
+.logo-img{display:block;max-width:100%;background:url(data:image/jpeg;base64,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) center/contain no-repeat}
+.brand{font:800 clamp(24px,3vw,32px)/1.05 Manrope,sans-serif;letter-spacing:-.02em}
+.brand b{color:var(--sky)}
+.sub{color:#cfe0f5;font-size:15px}
+.hero .meta{margin-left:auto;color:#cfe0f5;font-size:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:999px}
+.meta{color:var(--mute);font-size:14px}
+nav.tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--steel);display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:thin}
+nav.tabs a{flex:none;display:flex;align-items:center;padding:8px 14px;min-height:44px;text-decoration:none;font-weight:600;font-size:14.5px;border-radius:999px;color:var(--mute);border:1px solid transparent;transition:background .15s,color .15s}
+nav.tabs a:hover{color:var(--brand);background:var(--skysoft)}
+nav.tabs a[aria-current=page]{color:#fff;background:var(--fill);box-shadow:0 4px 12px rgba(28,47,102,.25)}
+nav.tabs a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+section.view{display:none}
+section.view.on{display:block}
+@media(prefers-reduced-motion:no-preference){section.view.on{animation:rise .35s ease-out}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.lead{font-size:18px;max-width:72ch;color:var(--mute)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:14px;margin:24px 0}
+.figs div{padding:18px 20px;background:var(--bg);border:1px solid var(--steel);border-radius:16px;box-shadow:var(--shadow);border-top:4px solid var(--sky)}
+.figs b{display:block;font:800 clamp(28px,3.4vw,38px)/1 Manrope,sans-serif;white-space:nowrap;color:var(--brand);margin-bottom:6px}
+.figs span{font-size:14px;color:var(--mute)}
+.figs .hot{border-top-color:var(--red)}
+.figs .hot b{color:var(--red)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+.grid2e{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.grid2>div,.grid2e>div{background:var(--bg);border:1px solid var(--steel);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow)}
+.grid2>div.panel,.grid2e>div.panel{background:var(--panel)}
+@media(max-width:900px){.grid2,.grid2e{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.cap{font-size:13px;color:var(--mute);margin-top:6px}
+.panel{background:var(--panel);padding:20px 22px;border-radius:16px;border:1px solid var(--steel)}
+.verdict{border-left:5px solid var(--fill);background:var(--skysoft);padding:18px 22px;margin:20px 0;max-width:82ch;border-radius:0 14px 14px 0}
+.route{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:22px 0 10px;background:var(--panel);border-radius:18px;padding:22px 20px 18px;border:1px solid var(--steel)}
+.route div{position:relative;padding:44px 12px 0 0;font-size:14px;color:var(--mute)}
+.route div::before{content:"";position:absolute;left:0;right:0;top:15px;height:6px;background:var(--steel);border-radius:6px}
+.route div::after{content:"";position:absolute;left:0;top:6px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:4px solid var(--steel)}
+.route div.done::before,.route div.done::after{border-color:var(--fill);background:var(--fill)}
+.route div.here::after{border-color:var(--sky);background:var(--red)}
+.route b{display:block;font:700 15px Manrope,sans-serif;color:var(--ink)}
+@media(max-width:700px){.route{grid-template-columns:minmax(0,1fr)}.route div{padding:0 0 14px 40px}.route div::before{left:11px;right:auto;top:0;bottom:0;width:4px;height:auto}.route div::after{top:0}}
+.tally{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.tally i{width:22px;height:22px;border-radius:50%;display:block;flex:none}
+.c-crit{background:var(--red)}
+.c-alto{background:var(--amber)}
+.c-med{background:var(--sky)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border-radius:50%}
+.find{border:1px solid var(--steel);border-radius:16px;padding:18px 20px;margin:12px 0;display:grid;grid-template-columns:7.5em minmax(0,1fr) minmax(0,1fr);gap:8px 24px;background:var(--bg);box-shadow:var(--shadow)}
+.find h3{margin:0 0 6px;font-size:18px}
+.find p{margin:0;font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.t-crit{background:var(--red);color:#fff}
+.t-alto{background:var(--ambersoft);color:var(--amber)}
+.t-med{background:var(--skysoft);color:var(--brand)}
+.ar{font-size:13px;color:var(--mute);display:block;margin-top:6px}
+.rec{border-left:3px solid var(--ok);padding-left:14px}
+@media(max-width:800px){.find{grid-template-columns:minmax(0,1fr)}}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.filters button,.copy{font:600 15px Inter,sans-serif;min-height:44px;padding:8px 18px;border:1px solid var(--steel);background:var(--bg);color:var(--brand);border-radius:999px;cursor:pointer;transition:background .15s}
+.filters button:hover,.copy:hover{background:var(--skysoft)}
+.filters button[aria-pressed=true]{background:var(--fill);color:#fff;border-color:var(--fill)}
+.scroll{overflow-x:auto;border:1px solid var(--steel);border-radius:14px;background:var(--bg)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:700;background:var(--panel);color:var(--brand);padding:11px 12px;vertical-align:bottom;border-bottom:1px solid var(--steel)}
+td{border-bottom:1px solid var(--steel);padding:10px 12px;vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:color-mix(in srgb,var(--skysoft) 60%,transparent)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nw{white-space:nowrap}
+.addr{overflow-wrap:anywhere}
+.hb{display:grid;grid-template-columns:minmax(7em,13em) minmax(0,1fr) 5.5em;gap:8px 12px;align-items:center;font-size:15px;margin:8px 0}
+.hb .bar{height:16px;background:var(--sky);border-radius:999px}
+.hb .bar.k{background:var(--fill)}
+.hb .bar.r{background:var(--red)}
+.hb .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.gantt{display:grid;grid-template-columns:minmax(9em,15em) minmax(0,1fr);gap:8px 14px;font-size:14px;align-items:center;font-weight:600}
+.gantt .trk{position:relative;height:28px;background:var(--panel);border-radius:999px}
+.gantt .seg{position:absolute;top:0;bottom:0;border-radius:999px;background:var(--fill)}
+.gantt .seg.r{background:linear-gradient(90deg,var(--navy2),var(--sky))}
+.gantt .gate{position:absolute;top:-4px;bottom:-4px;width:4px;border-radius:4px;background:var(--red)}
+.months{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;margin:0}
+ol.steps li{counter-increment:s;position:relative;padding:14px 0 14px 56px;border-top:1px solid var(--steel)}
+ol.steps li:first-child{border-top:0}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:38px;height:38px;border-radius:12px;background:var(--fill);color:#fff;font:800 16px/38px Manrope,sans-serif;text-align:center}
+ol.steps li.r::before{background:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px}
+.cards .panel{background:var(--bg);box-shadow:var(--shadow);border-top:4px solid var(--sky)}
+.cards .panel h3{margin-top:0;color:var(--brand)}
+pre{background:var(--panel);padding:16px;border-radius:14px;border:1px solid var(--steel);white-space:pre-wrap;font-size:14px;overflow-x:auto}
+.note{font-size:13px;color:var(--mute)}
+footer{background:linear-gradient(120deg,#12204a,#1c2f66);color:#cfe0f5;font-size:14px}
+footer a{color:#fff}
+footer b{color:#fff}
+.foot{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
+
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 8px}.stack thead{display:none}.stack tr{display:grid;padding:10px 12px;border-bottom:1px solid var(--steel)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);font-weight:700;color:var(--brand);text-align:left;flex:none;max-width:45%}.hb{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.5em}.hero .meta{margin-left:0}.hero .logo-img{width:135px!important;height:46px!important}.grid2>div,.grid2e>div{padding:16px}}
+@media(prefers-reduced-motion:no-preference){.route div.here::after{animation:pulse 1.6s ease-in-out infinite}}
+@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--sky) 45%,transparent)}}
+.bday{position:fixed;inset:0;z-index:50;display:grid;grid-template-columns:minmax(0,520px);justify-content:center;align-content:center;padding:16px;overflow-y:auto;background:rgba(10,18,45,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.bday[hidden]{display:none}
+.bcard{position:relative;max-width:520px;width:100%;background:var(--bg);color:var(--ink);border-radius:22px;overflow:hidden;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+.bhead{background:linear-gradient(120deg,#12204a,#2b4a9b);padding:22px 16px 18px;display:grid;place-items:center}
+
+.bcard .in{padding:24px 26px 28px}
+.bcard h2{font-size:clamp(30px,6vw,44px);margin:.1em 0 .35em}
+.bcard h2 b{color:var(--brand);background:linear-gradient(90deg,var(--navy2),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bcard p{margin:0 auto 1em;max-width:40ch;color:var(--mute)}
+.bcard button{font:700 16px Inter,sans-serif;min-height:50px;padding:10px 26px;border:0;border-radius:999px;background:linear-gradient(90deg,#1c2f66,#2b4a9b);color:#fff;cursor:pointer;box-shadow:0 8px 20px rgba(28,47,102,.35)}
+.conf{position:fixed;inset:0;z-index:51;pointer-events:none;overflow:hidden}
+.conf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;opacity:0}
+@media(prefers-reduced-motion:no-preference){.conf i{animation:fall var(--d) linear var(--w) 1 forwards}}
+@keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:.9;transform:translateY(105vh) rotate(var(--r))}}
+.hb-line{background:linear-gradient(90deg,var(--sky),#c9def5);color:#12204a;text-align:center;font-weight:700;padding:8px 16px;font-size:14.5px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="bday" id="bday" role="dialog" aria-modal="true" aria-labelledby="bdayT">
+<div class="bcard"><div class="bhead"><div class="logo"><span class="logo-img" role="img" aria-label="Universidad Técnica Nacional" style="width:150px;height:52px"></span></div></div><div class="in">
+<h2 id="bdayT">¡Feliz cumpleaños, <b>Christofer</b>!</h2>
+<p>Este plan es un regalo para VEMAT y para quien lo imaginó: una idea nacida en Guanacaste que puede proteger a muchas familias del dengue.</p>
+<p>Que este nuevo año traiga el primer nodo en campo, los aliados correctos y muchas razones para celebrar.</p>
+<button type="button" id="bdayGo">Abrir mi regalo</button>
+</div></div></div>
+<div class="conf" id="conf" aria-hidden="true"></div>
+<div class="hb-line">Feliz cumpleaños, Christofer Hernández García. Con cariño, para el creador de VEMAT.</div>
+<header class="hero"><div class="wrap hero-in"><div class="logo"><span class="logo-img" role="img" aria-label="Universidad Técnica Nacional" style="width:170px;height:58px"></span></div><div><div class="brand">VEMAT <b>2.0</b> · plan maestro</div><div class="sub">Vigilancia Ecológica de Mosquitos con Asistencia Tecnológica · UTN Sede Guanacaste</div></div><div class="meta">Auditoría y plan de acción · 7 de diciembre de 2026</div></div></header>
+<nav class="tabs" aria-label="Páginas">
+<a href="#resumen">Resumen</a><a href="#pendientes">Pendientes</a><a href="#refutacion">Abogado del diablo</a><a href="#rediseno">Rediseño técnico</a><a href="#plan">Plan y ruta a la OMS</a><a href="#pi">Propiedad intelectual</a><a href="#equipo">Equipo MBA</a><a href="#indicadores">Indicadores</a><a href="#contactos">Contactos</a><a href="#fondos">Fondos y hardware</a><a href="#kit">Kit de arranque</a><a href="#protocolo">Protocolo piloto</a><a href="#firmware">Firmware y energía</a><a href="#solicitud">Solicitud de fondos</a><a href="#ia">Orquestación IA</a><a href="#fuentes">Fuentes</a>
+</nav>
+
+<main>
+<!-- ============ RESUMEN ============ -->
+<section class="view band" id="v-resumen"><div class="wrap">
+<h1>VEMAT ya demostró que su software funciona. Falta demostrar que detecta mosquitos.</h1>
+<p class="lead">El dengue en Costa Rica va al alza en 2026. El problema que ataca VEMAT es real: criaderos ocultos en el alcantarillado pluvial. Pero la evidencia actual es una prueba de laboratorio con 112 lecturas emuladas de un solo nodo. Antes de patentar o llevarlo a la OMS hay que convertirlo en un sistema validado en campo contra ovitrampas, con un protocolo de respuesta pactado con el Ministerio de Salud.</p>
+<div class="figs">
+<div class="hot"><b>8 673</b><span>casos de dengue en Costa Rica a la SE 46 de 2026 (Ministerio de Salud)</span></div>
+<div class="hot"><b>+75 %</b><span>frente a los 4 942 casos del mismo periodo de 2025</span></div>
+<div><b>1 432</b><span>casos en Guanacaste, segunda provincia más afectada</span></div>
+<div><b>14,6 M</b><span>casos en el mundo en 2024 y más de 12 000 muertes (OMS)</span></div>
+</div>
+<div class="grid2">
+<div><h3 style="margin-top:0">El dengue de 2026 rebasa al de 2025 desde la semana 21</h3>
+<div class="fig"><svg id="chCR" role="img" aria-label="Casos semanales de dengue en Costa Rica, 2025 y 2026"></svg></div>
+<p class="cap">Casos notificados por semana epidemiológica, SE 1 a 42. Valores leídos del Gráfico 1 del Boletín Epidemiológico N.º 41-2026 del Ministerio de Salud (aproximados). Nota: la nota de prensa que reporta 8 673 casos dice +43 %; con sus propias cifras el alza es de 75 %.</p></div>
+<div><h3 style="margin-top:0">Veredicto del abogado del diablo</h3>
+<div class="tally" id="tally0" aria-label="18 hallazgos por severidad"></div>
+<div class="legend"><span><i class="c-crit"></i>5 críticos</span><span><i class="c-alto"></i>8 altos</span><span><i class="c-med"></i>5 medios</span></div>
+<p style="margin-top:14px"><b>Lo que está bien:</b> problema pertinente y respaldado con datos oficiales del Área Rectora de Nandayure; pila completa funcionando (ESP32 → API → MySQL → React → correo); honestidad al declarar que es fase de laboratorio; buena intuición de procesar en el borde.</p>
+<p><b>Lo que impide escalar hoy:</b> mide clima y no mosquitos; el CO₂ reportado (49 ppm) es físicamente imposible al aire libre; Wi-Fi no llega dentro de una alcantarilla; y una alerta sin protocolo de respuesta no salva a nadie.</p>
+</div></div>
+
+<h2 style="margin-top:36px">Dónde está VEMAT en la cadena que salva vidas</h2>
+<p>Un sensor no reduce casos. Reduce casos la cadena completa. Hoy VEMAT está en la segunda estación.</p>
+<div class="route" aria-label="Teoría de cambio">
+<div class="done"><b>Sensor</b>Lectura del ambiente del criadero</div>
+<div class="here"><b>Dato y alerta</b>VEMAT está aquí: alerta por reglas fijas, con datos emulados</div>
+<div><b>Evidencia</b>La alerta coincide con huevos en ovitrampas y se adelanta a los casos</div>
+<div><b>Acción</b>Inspección y eliminación del criadero en 72 h por el Área Rectora</div>
+<div><b>Menos vectores</b>Baja el índice de ovitrampas en la zona intervenida</div>
+<div><b>Menos casos</b>Menos dengue que en zonas de control comparables</div>
+</div>
+<div class="verdict"><b>Recomendación central.</b> Reposicionar VEMAT de «detector de condiciones favorables» a <b>«sistema de vigilancia de criaderos crípticos validado contra ovitrampas»</b>: añadir medición de agua y una ovitrampa inteligente con conteo de huevos, cambiar Wi-Fi por LoRaWAN, ejecutar un piloto de 12 meses en Cañas y Carmona con zonas de control, publicar en revista indexada y solo entonces escalar a la región Chorotega, a la OPS y a la Iniciativa Mundial contra los Arbovirus de la OMS.</div>
+</div></section>
+
+<!-- ============ PENDIENTES ============ -->
+<section class="view band" id="v-pendientes"><div class="wrap">
+<h1>Pendientes: lo que falta para arrancar el piloto</h1>
+<p class="lead">Marque cada tarea al terminarla. Las marcas se guardan solo en este navegador.</p>
+<div class="figs"><div class="hot"><b id="pTot"></b><span>tareas pendientes</span></div><div><b id="pDone"></b><span>completadas</span></div><div><b id="pNow"></b><span>urgentes (esta semana)</span></div></div>
+<div class="filters" role="group" aria-label="Filtrar pendientes">
+<button type="button" data-p="all" aria-pressed="true">Todas</button><button type="button" data-p="Esta semana" aria-pressed="false">Esta semana</button><button type="button" data-p="Este mes" aria-pressed="false">Este mes</button><button type="button" data-p="Trimestre" aria-pressed="false">Trimestre</button>
+</div>
+<div class="scroll"><table class="stack"><thead><tr><th>Hecho</th><th>Tarea</th><th>Frente</th><th>Responsable</th><th>Plazo</th><th>Depende de</th></tr></thead><tbody id="tPend"></tbody></table></div>
+<button class="copy" type="button" id="pCopy" style="margin-top:14px">Copiar lista de pendientes</button>
+</div></section>
+
+<!-- ============ REFUTACION ============ -->
+<section class="view band" id="v-refutacion"><div class="wrap">
+<h1>18 objeciones que un revisor, un ministerio o un inversor van a hacer</h1>
+<p class="lead">Cada objeción trae su evidencia tomada del propio artículo y la corrección concreta. Filtre por severidad.</p>
+<div class="tally" id="tally1"></div>
+<div class="filters" role="group" aria-label="Filtrar por severidad">
+<button type="button" data-f="all" aria-pressed="true">Todas (18)</button><button type="button" data-f="crit" aria-pressed="false">Críticas (5)</button><button type="button" data-f="alto" aria-pressed="false">Altas (8)</button><button type="button" data-f="med" aria-pressed="false">Medias (5)</button>
+</div>
+<div id="finds"></div>
+</div></section>
+
+<!-- ============ REDISENO ============ -->
+<section class="view band" id="v-rediseno"><div class="wrap">
+<h1>VEMAT 2.0: medir el agua y el mosquito, no solo el aire</h1>
+<p class="lead">El cambio de fondo: el ambiente se vuelve contexto y la medición directa del vector se vuelve la señal. Así la alerta se puede validar y defender ante el Ministerio.</p>
+<div class="grid2e">
+<div>
+<h3 style="margin-top:0">Arquitectura propuesta</h3>
+<div class="fig" style="min-height:420px"><svg id="chArch" role="img" aria-label="Diagrama de arquitectura VEMAT 2.0"></svg></div>
+</div>
+<div>
+<h3 style="margin-top:0">Qué cambia y por qué</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Capa</th><th>VEMAT 1.0</th><th>VEMAT 2.0</th></tr></thead><tbody id="tDiff"></tbody></table></div>
+</div></div>
+<h3>Lista de materiales por nodo (estimación, precios aproximados de diciembre 2026 a confirmar con cotización)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Función</th><th>Componente sugerido</th><th>Fabricante · origen</th><th class="n">USD aprox.</th></tr></thead><tbody id="tBom"></tbody></table></div>
+<p class="note">Costo estimado por nodo: 120 a 220 USD sin mano de obra. Un gateway LoRaWAN cubre en zona urbana del orden de 2 a 5 km.</p>
+<h3>Diseño del piloto de validación</h3>
+<div class="cards">
+<div class="panel"><h3>Muestra</h3><p>20 alcantarillas instrumentadas (10 en Cañas centro, 10 en Carmona) más 10 alcantarillas de control solo con ovitrampa manual. Selección guiada por la estratificación de riesgo del Ministerio.</p></div>
+<div class="panel"><h3>Verdad de campo</h3><p>Ovitrampa en cada punto, leída semanalmente por técnicos del Área Rectora; identificación de especie en muestras de larvas (Aedes frente a Culex) con apoyo de INCIENSA o universidades.</p></div>
+<div class="panel"><h3>Resultados a medir</h3><p>Correlación semanal entre el índice VEMAT y huevos por ovitrampa; sensibilidad y valor predictivo positivo de la alerta; días de anticipación frente a los casos agregados por distrito.</p></div>
+<div class="panel"><h3>Duración y análisis</h3><p>12 meses, cubriendo estación seca y lluviosa. Modelos con rezagos (GAM o regresión binomial negativa) y análisis espacial (SaTScan, I de Moran) ajustado por población.</p></div>
+</div>
+</div></section>
+
+<!-- ============ PLAN ============ -->
+<section class="view band" id="v-plan"><div class="wrap">
+<h1>De Cañas a Ginebra en cinco fases, cada una con una puerta de decisión</h1>
+<p class="lead">No se avanza de fase sin evidencia. Ese es el argumento que convence a un ministerio y a un financiador.</p>
+<div class="months" id="gMonths"></div>
+<div class="gantt" id="gantt"></div>
+<p class="cap">Barras rojas: trabajo de campo. Marcas rojas verticales: puertas de decisión. Inicio propuesto en diciembre de 2026.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Fase</th><th>Entregable</th><th>Puerta para pasar</th><th>Presupuesto aprox.</th></tr></thead><tbody id="tPhases"></tbody></table></div>
+<h2 style="margin-top:36px">Ruta institucional paso a paso, empezando en Cañas</h2>
+<p>La OMS no «certifica» sensores de vigilancia: incorpora evidencia publicada a sus guías y a la Iniciativa Mundial contra los Arbovirus. El camino es llegar con datos, no con la idea.</p>
+<ol class="steps" id="steps"></ol>
+<h3>Presupuesto del piloto de 12 meses (estimación)</h3>
+<div id="budget"></div>
+<p class="note">Total aproximado 21 000 USD. Estimación propia para dimensionar la solicitud de fondos; ajustar con cotizaciones reales.</p>
+</div></section>
+
+<!-- ============ PI ============ -->
+<section class="view band" id="v-pi"><div class="wrap">
+<h1>Proteger VEMAT sin bloquear que llegue a quien lo necesita</h1>
+<div class="verdict"><b>Lectura honesta.</b> La versión actual (ESP32 + temperatura, humedad y CO₂ + reglas + correo) difícilmente es patentable: hay abundante arte previo en sistemas IoT para mosquitos y el software en sí mismo no es patentable en Costa Rica. Lo protegible son los elementos nuevos de VEMAT 2.0 (por ejemplo, el diseño de ovitrampa inteligente sellada para alcantarilla) y, sobre todo, la marca. Además, la divulgación del artículo ya inició el reloj.</div>
+<div class="grid2e">
+<div>
+<h3 style="margin-top:0">Pasos en orden</h3>
+<ol class="steps" id="ipSteps"></ol>
+</div>
+<div>
+<h3 style="margin-top:0">Estrategia recomendada: núcleo abierto con marca protegida</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Activo</th><th>Instrumento</th><th>Por qué</th></tr></thead><tbody id="tIP"></tbody></table></div>
+<div class="panel" style="margin-top:18px"><h3>Por qué abierto favorece su meta</h3><p>Su objetivo es que se use en todo el mundo. Los ministerios de países de ingresos bajos y la OPS adoptan con más facilidad herramientas abiertas registradas como Bien Público Digital; además el Fondo de Innovación de UNICEF invierte en tecnología de código abierto. Se gana dinero con fabricación certificada, instalación, mantenimiento y analítica, y la marca VEMAT garantiza la calidad.</p></div>
+<div class="panel" style="margin-top:12px"><h3>Plazos de gracia por divulgación propia</h3><p>Costa Rica (Ley 6867): 12 meses. Estados Unidos: 12 meses. Oficina Europea de Patentes: no hay gracia. Determine la fecha exacta de la primera presentación pública del póster o artículo: ese es el día cero.</p></div>
+</div></div>
+<p class="note">Esto es orientación estratégica, no asesoría legal. Confirme con un agente de propiedad industrial registrado y con la oficina de transferencia de la UTN, que puede tener derechos sobre trabajos de estudiantes según su reglamento.</p>
+</div></section>
+
+<!-- ============ EQUIPO ============ -->
+<section class="view band" id="v-equipo"><div class="wrap">
+<h1>Un programa con dueño por resultado, no un grupo de voluntarios</h1>
+<p class="lead">Estructura tipo programa con oficina de gestión (PMO): cada resultado tiene un responsable único, cada mes hay un comité y cada trimestre un consejo asesor con las instituciones.</p>
+<div class="cards" id="roles"></div>
+<h3>Matriz RACI de las decisiones clave</h3>
+<p class="note">R = ejecuta, A = responde por el resultado, C = consultado, I = informado.</p>
+<div class="scroll"><table><thead><tr><th>Decisión</th><th>Director científico</th><th>Líder técnico</th><th>Datos</th><th>Alianzas</th><th>Área Rectora</th><th>UTN</th></tr></thead><tbody id="tRaci"></tbody></table></div>
+<h3>Objetivos y resultados clave del primer trimestre de 2027</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Objetivo</th><th>Resultado clave</th><th>Meta</th><th>Responsable</th></tr></thead><tbody id="tOkr"></tbody></table></div>
+<h3>Ritmo de trabajo</h3>
+<div class="cards">
+<div class="panel"><h3>Semanal</h3><p>Sprint de 1 hora por frente (hardware, datos, campo). Tablero visible para todos.</p></div>
+<div class="panel"><h3>Mensual</h3><p>Comité de dirección: indicadores, riesgos, presupuesto, decisión de seguir o corregir.</p></div>
+<div class="panel"><h3>Trimestral</h3><p>Consejo asesor con Área Rectora, INCIENSA, OPS y un entomólogo externo. Revisión de puertas de fase.</p></div>
+</div>
+</div></section>
+
+<!-- ============ INDICADORES ============ -->
+<section class="view band" id="v-indicadores"><div class="wrap">
+<h1>Los indicadores que prueban impacto, no actividad</h1>
+<p class="lead">«Correos enviados» mide actividad. Lo que convence es la anticipación, la precisión y la acción que desencadena la alerta.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Indicador</th><th>Definición</th><th>Meta del piloto</th><th>Por qué importa</th></tr></thead><tbody id="tKpi"></tbody></table></div>
+<div class="grid2e" style="margin-top:30px">
+<div><h3 style="margin-top:0">Guanacaste es la segunda provincia con más casos en 2026</h3><div id="prov"></div><p class="cap">Casos notificados a la SE 46-2026. Fuente: Ministerio de Salud vía Infobae, 6-dic-2026.</p></div>
+<div><h3 style="margin-top:0">El dengue mundial se multiplicó casi 30 veces desde 2000</h3><div id="glob"></div><p class="cap">Casos notificados a la OMS. 2023: hito de unos 7 millones (Haider et al., 2025). 2024: 14,6 millones y más de 12 000 muertes (OMS).</p></div>
+</div>
+<h3>Así debería verse el tablero del piloto</h3>
+<p class="note">Datos simulados para ilustrar el formato; se reemplazan con los datos reales del piloto.</p>
+<div class="grid2e">
+<div><h4>Embudo de una alerta (mes tipo)</h4><div id="funnel"></div></div>
+<div><h4>Disponibilidad por nodo (%)</h4><div class="fig" style="min-height:260px"><svg id="chUp" role="img" aria-label="Disponibilidad simulada por nodo"></svg></div></div>
+</div>
+</div></section>
+
+<!-- ============ CONTACTOS ============ -->
+<section class="view band" id="v-contactos"><div class="wrap">
+<h1>Aliados por etapa, con canales oficiales verificados</h1>
+<p class="lead">Datos tomados de directorios oficiales en diciembre de 2026. Confirme antes de escribir: los cargos cambian. Los enlaces <i>mailto</i> pueden no abrir desde esta página; la dirección se muestra como texto.</p>
+<div id="contacts"></div>
+<p class="note">Solo se listan canales institucionales públicos. Para personas en cargos técnicos (entomólogos, epidemiólogos) solicite el contacto a través de la institución.</p>
+</div></section>
+
+<!-- ============ FONDOS ============ -->
+<section class="view band" id="v-fondos"><div class="wrap">
+<h1>Quién puede financiar y quién ya fabrica algo parecido</h1>
+<p class="lead">Los competidores comerciales son a la vez la vara de comparación y posibles socios. El nicho de VEMAT: criaderos crípticos en alcantarillado, de bajo costo, para Centroamérica.</p>
+<h3>Financiamiento</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Fuente</th><th>Tipo</th><th>Encaje con VEMAT</th><th>Etapa</th><th>Sitio</th></tr></thead><tbody id="tFund"></tbody></table></div>
+<p class="note">Las convocatorias abren y cierran: verifique fechas y elegibilidad en cada sitio.</p>
+<h3>Tecnologías y fabricantes de referencia</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Producto</th><th>Qué hace</th><th>Empresa · ubicación</th><th>Uso para VEMAT</th><th>Contacto</th></tr></thead><tbody id="tHw"></tbody></table></div>
+<h3>Modelo de negocio sugerido</h3>
+<div class="cards">
+<div class="panel"><h3>Clientes</h3><p>Municipalidades y ministerios de salud (venta a gobierno), con la OPS y donantes como financiadores de despliegues iniciales.</p></div>
+<div class="panel"><h3>Oferta</h3><p>Vigilancia como servicio: nodo instalado, mantenimiento, plataforma y reporte semanal por un precio anual por nodo.</p></div>
+<div class="panel"><h3>Ventaja</h3><p>Costo por nodo muy por debajo de equipos importados, diseño para alcantarilla tropical y validación con datos centroamericanos.</p></div>
+<div class="panel"><h3>Prueba que falta</h3><p>Costo por criadero detectado y comparación con la inspección manual. Sin ese número no hay venta a gobierno.</p></div>
+</div>
+</div></section>
+
+<!-- ============ KIT ============ -->
+<section class="view band" id="v-kit"><div class="wrap">
+<h1>Kit de arranque: seis documentos para enviar esta semana</h1>
+<p class="lead">Redactados para la primera fase del plan. Complete las líneas en blanco (nombres, fechas, cargos), revise con el profesor responsable y envíe desde una cuenta institucional de la UTN, no desde una cuenta personal.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Documento</th><th>Para quién</th><th>Cuándo</th><th>Adjuntar</th></tr></thead><tbody id="tKit"></tbody></table></div>
+<div id="docs"></div>
+</div></section>
+
+<!-- ============ PROTOCOLO ============ -->
+<section class="view band" id="v-protocolo"><div class="wrap">
+<h1>Protocolo del piloto: 12 meses para saber si VEMAT detecta criaderos</h1>
+<p class="lead">Versión 0.1 para revisión del director científico, el Área Rectora y el consejo asesor. Se presenta al Ministerio junto con la carta de entendimiento.</p>
+<button class="copy" type="button" id="cpProto">Copiar protocolo completo</button>
+<div id="protoBody">
+<h2>1. Título</h2>
+<p>Evaluación de campo de un sistema IoT de vigilancia de criaderos de Aedes en alcantarillado pluvial frente a ovitrampas convencionales en Cañas y Carmona, Guanacaste, Costa Rica.</p>
+<h2>2. Antecedentes y justificación</h2>
+<p>Costa Rica acumula 8 673 casos de dengue a la semana epidemiológica 46 de 2026, 75 % más que en 2025; Guanacaste suma 1 432. El informe de estratificación de riesgo del Área Rectora de Nandayure (2024) asocia los casos de Carmona con la red pluvial, un tipo de criadero críptico que la vigilancia manual cubre con poca frecuencia. Un prototipo de software (VEMAT 1.0) funcionó en laboratorio con datos emulados; no existe todavía evidencia de que detecte criaderos. Este estudio genera esa evidencia o la descarta.</p>
+<h2>3. Objetivos</h2>
+<p><b>General.</b> Determinar si las señales de VEMAT 2.0 (presencia de agua, temperatura del agua y del aire, y conteo de huevos cuando esté disponible) se asocian con la actividad de Aedes medida con ovitrampas en alcantarillas pluviales.</p>
+<p><b>Específicos.</b> (1) Estimar la correlación semanal entre el índice de riesgo VEMAT y los huevos por ovitrampa. (2) Estimar sensibilidad y valor predictivo positivo de la alerta VEMAT frente a la positividad de la ovitrampa. (3) Medir los días de anticipación de la alerta frente al aumento del índice de ovitrampas del sector. (4) Medir la proporción de alertas atendidas en 72 horas o menos. (5) Medir la disponibilidad, la autonomía y el costo por nodo-año. (6) Estimar la proporción de Aedes frente a Culex en larvas de alcantarilla.</p>
+<h2>4. Diseño</h2>
+<p>Estudio observacional prospectivo y comparativo, con un componente operativo de respuesta a alertas. Las ovitrampas son la referencia (verdad de campo). Duración de 12 meses para cubrir la estación seca y la lluviosa. No hay asignación de personas ni intervención sobre personas.</p>
+<h2>5. Sitios y selección</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Grupo</th><th>Cantidad</th><th>Ubicación</th><th>Mediciones</th></tr></thead><tbody>
+<tr><td>Instrumentadas</td><td>10</td><td>Cañas centro</td><td>Nodo VEMAT + ovitrampa semanal</td></tr>
+<tr><td>Instrumentadas</td><td>10</td><td>Carmona (Nandayure)</td><td>Nodo VEMAT + ovitrampa semanal</td></tr>
+<tr><td>Control</td><td>10</td><td>5 en cada sector, comparables</td><td>Solo ovitrampa semanal</td></tr>
+</tbody></table></div>
+<p><b>Inclusión:</b> alcantarilla pluvial con rejilla accesible desde la acera, en sectores de riesgo alto o muy alto según el Ministerio, a menos de 2 km del gateway, con autorización municipal. <b>Exclusión:</b> puntos con tránsito vehicular sobre la rejilla, riesgo de inundación que impida el mantenimiento, o sin acceso seguro. Los puntos se seleccionan junto con el Área Rectora antes de instalar, y los controles se emparejan por sector y tipo de alcantarilla.</p>
+<h2>6. Variables y definiciones</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Variable</th><th>Definición operativa</th><th>Frecuencia</th></tr></thead><tbody>
+<tr><td>Huevos por ovitrampa</td><td>Conteo en paleta de oviposición con estereoscopio, según el procedimiento del Ministerio</td><td>Semanal</td></tr>
+<tr><td>Ovitrampa positiva</td><td>Uno o más huevos de Aedes en la semana</td><td>Semanal</td></tr>
+<tr><td>Agua presente</td><td>Profundidad ≥ 20 mm en el nodo</td><td>Cada 15 min</td></tr>
+<tr><td>Índice de riesgo VEMAT</td><td>Horas con agua en la semana × factor térmico del agua (grados-día sobre 14 °C); se calibra en los primeros 3 meses y luego se congela</td><td>Semanal</td></tr>
+<tr><td>Alerta VEMAT</td><td>Índice por encima del umbral congelado, o huevos contados por la cámara cuando esté disponible</td><td>Al ocurrir</td></tr>
+<tr><td>Especie</td><td>Identificación morfológica de larvas recolectadas mensualmente en 6 alcantarillas</td><td>Mensual</td></tr>
+<tr><td>Casos</td><td>Casos de dengue agregados por distrito y semana, entregados por el Ministerio</td><td>Semanal</td></tr>
+</tbody></table></div>
+<h2>7. Tamaño de muestra</h2>
+<p>Para detectar una correlación de 0,30 con α = 0,05 y potencia de 80 % se requieren unas 85 observaciones independientes (n = ((1,96 + 0,84) / C)² + 3, con C = ½ ln((1 + r)/(1 − r)) = 0,31). El piloto produce 20 nodos × 40 semanas útiles = 800 nodo-semanas. Con correlación intra-nodo de 0,10, el efecto de diseño es 1 + 39 × 0,10 = 4,9 y el tamaño efectivo es de unas 163 observaciones, casi el doble de lo necesario. Si 40 % de las nodo-semanas son positivas, la sensibilidad se estima con una precisión de ±0,10 aproximadamente, una vez considerado el agrupamiento.</p>
+<h2>8. Análisis</h2>
+<p>(1) Correlación de Spearman entre índice y huevos, y modelo mixto binomial negativo con efecto aleatorio por nodo y rezagos de 0 a 3 semanas. (2) Sensibilidad, especificidad y valor predictivo positivo con intervalos de confianza por bootstrap agrupado por nodo. (3) Anticipación: correlación cruzada entre la serie de alertas y la del índice de ovitrampas del sector. (4) Análisis espacial de casos y alcantarillas ajustado por población (SaTScan, I de Moran). (5) Descriptivos operativos: disponibilidad, autonomía, costo. El plan de análisis se registra antes de ver los datos (OSF Registries) para evitar ajustar resultados a conveniencia.</p>
+<h2>9. Regla de decisión</h2>
+<p>Se recomienda escalar si: correlación ≥ 0,30 con intervalo que excluye 0; sensibilidad ≥ 0,80; valor predictivo positivo ≥ 0,60; anticipación media ≥ 14 días; disponibilidad ≥ 95 %. Se rediseña si se cumple la asociación pero no los umbrales operativos. Se detiene el componente de sensores si a los 6 meses no hay asociación con las ovitrampas (correlación &lt; 0,10). Ese resultado negativo también se publica.</p>
+<h2>10. Protocolo de respuesta a alertas</h2>
+<p>Alerta → aviso al enlace del Área Rectora por el canal acordado → inspección en 72 horas o menos → eliminación del criadero o aplicación de larvicida según la norma del Ministerio → foto y registro en el formulario del piloto → verificación a los 7 días. El equipo VEMAT no aplica larvicidas: solo lo hace personal autorizado.</p>
+<h2>11. Ética, datos y seguridad</h2>
+<p>No se recolectan datos de personas. Los casos se reciben agregados por distrito y semana, conforme a la Ley 8968 y a un acuerdo de uso de datos. Se consultará al comité de ética de la UTN si el estudio requiere revisión; la Ley 9234 de investigación biomédica no aplica porque no hay participantes humanos. Seguridad de campo: nadie entra a una alcantarilla (espacio confinado); el trabajo se hace desde la rejilla, en parejas, con chaleco reflectivo, guantes y botas, y la instalación se coordina con la Municipalidad. Los nodos llevan etiqueta con el contacto de la UTN.</p>
+<h2>12. Cronograma</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Meses</th><th>Actividad</th></tr></thead><tbody>
+<tr><td>0–1</td><td>Selección de puntos, permisos, línea base de ovitrampas, registro del plan de análisis</td></tr>
+<tr><td>1–3</td><td>Instalación, calibración del índice, prueba del protocolo de respuesta</td></tr>
+<tr><td>3–12</td><td>Operación con umbral congelado; revisión intermedia al mes 6</td></tr>
+<tr><td>12–14</td><td>Análisis, informe al Ministerio, manuscrito</td></tr>
+</tbody></table></div>
+<h2>13. Difusión</h2>
+<p>Informe primero al Área Rectora y a la Dirección Regional Chorotega; luego artículo de acceso abierto (por ejemplo PLOS Neglected Tropical Diseases o Parasites &amp; Vectors) con datos y código abiertos.</p>
+</div>
+</div></section>
+
+<!-- ============ FIRMWARE ============ -->
+<section class="view band" id="v-firmware"><div class="wrap">
+<h1>El nodo puede durar unos dos años con batería y sin panel solar</h1>
+<p class="lead">El firmware ya está escrito en la carpeta <code>vemat/firmware</code> (PlatformIO, Heltec WiFi LoRa 32 V3). Mide cada 15 minutos y transmite solo si cambia el agua, si falla un sensor o cada 2 horas. Ajuste la calculadora con lo que mida en el banco de pruebas.</p>
+<div class="grid2e">
+<div class="panel">
+<h3 style="margin-top:0">Supuestos de consumo</h3>
+<div id="eIn"></div>
+<button class="copy" type="button" id="eReset" style="margin-top:10px">Restablecer valores</button>
+</div>
+<div>
+<p class="meta" style="margin:0">Autonomía estimada</p>
+<div id="eDays" style="font:700 clamp(44px,7vw,72px)/1 'Inter Tight',sans-serif;color:var(--red)"></div>
+<p id="eSub" style="margin-top:8px"></p>
+<div id="eBars"></div>
+<p class="note">No incluye autodescarga de la batería (LiFePO4: ~3 % al mes) ni pérdidas por temperatura. La corriente de sueño de la placa varía según la revisión: mídala con un medidor de corriente antes de decidir. Si se confirma un consumo menor de 10 mAh por día, quitar el panel solar ahorra unos 25 USD por nodo y reduce el riesgo de robo.</p>
+</div></div>
+<h3>Archivos del proyecto</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Archivo</th><th>Contenido</th></tr></thead><tbody>
+<tr><td class="addr"><a href="firmware/platformio.ini">platformio.ini</a></td><td>Placa, bibliotecas con versión fija (RadioLib 7.1.2) y entorno de pruebas en la PC</td></tr>
+<tr><td class="addr"><a href="firmware/include/config.h">include/config.h</a></td><td>Credenciales LoRaWAN, banda, tiempos, calibración y pines</td></tr>
+<tr><td class="addr"><a href="firmware/include/payload.h">include/payload.h</a></td><td>Formato de 14 bytes y lógica de decisión, sin dependencias de Arduino</td></tr>
+<tr><td class="addr"><a href="firmware/src/main.cpp">src/main.cpp</a></td><td>Ciclo medir → decidir → transmitir → dormir, con la sesión LoRaWAN guardada en memoria RTC</td></tr>
+<tr><td class="addr"><a href="firmware/test/test_payload/test_payload.cpp">test/test_payload</a></td><td>5 pruebas unitarias: vector conocido, valores negativos y faltantes, nivel de agua, decisión de envío, mediana</td></tr>
+<tr><td class="addr"><a href="firmware/decoder/ttn_decoder.js">decoder/ttn_decoder.js</a></td><td>Decodificador para The Things Stack, probado con los mismos vectores</td></tr>
+</tbody></table></div>
+<h3>Formato de la carga útil (14 bytes)</h3>
+<div class="scroll"><table><thead><tr><th>Bytes</th><th>Campo</th><th>Codificación</th><th>Sin dato</th></tr></thead><tbody id="tPay"></tbody></table></div>
+<div class="verdict" style="margin-top:22px"><b>Estado real.</b> El decodificador se probó con los vectores de prueba. El firmware no se ha compilado porque esta PC no tiene compilador C++, y no se ha probado en hardware. Primer paso del líder técnico: <code>pio test -e native</code>, luego <code>pio run -e heltec_v3</code>. Falta el módulo de cámara para contar huevos, que es un componente aparte.</div>
+</div></section>
+
+<!-- ============ SOLICITUD ============ -->
+<section class="view band" id="v-solicitud"><div class="wrap">
+<h1>Solicitud de fondos lista para adaptar al formulario de cada convocatoria</h1>
+<p class="lead">Un texto base en español (Promotora de Innovación, MICITT, fondos universitarios) y una nota de concepto en inglés (Grand Challenges Canada – Nexa, UNICEF Venture Fund). Cada convocatoria tiene su formulario y su límite de palabras: corte y reordene, pero no cambie las cifras sin actualizar su fuente.</p>
+<h3>Lista de anexos</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Anexo</th><th>Estado</th><th>Responsable</th></tr></thead><tbody id="tAnx"></tbody></table></div>
+<div id="fundDocs"></div>
+</div></section>
+
+<!-- ============ IA ============ -->
+<section class="view band" id="v-ia"><div class="wrap">
+<h1>Orquestación de IA: cada modelo con un trabajo y un humano que firma</h1>
+<div class="verdict"><b>Transparencia.</b> Desde esta sesión no tengo acceso a Gemini, Codex ni DeepSeek: no hay conexión ni claves configuradas. Este análisis lo hice con Claude y búsqueda web verificada. Abajo está el protocolo para que su equipo ejecute la segunda y tercera opinión, con los textos listos para copiar.</div>
+<div class="scroll"><table class="stack"><thead><tr><th>Herramienta</th><th>Rol en VEMAT</th><th>Entregable</th><th>Control humano</th></tr></thead><tbody id="tAi"></tbody></table></div>
+<h3>Instrucciones listas para copiar</h3>
+<div id="prompts"></div>
+</div></section>
+
+<!-- ============ FUENTES ============ -->
+<section class="view band" id="v-fuentes"><div class="wrap">
+<h1>Fuentes</h1>
+<ol id="src"></ol>
+</div></section>
+</main>
+<footer class="band"><div class="wrap foot"><div class="logo"><span class="logo-img" role="img" aria-label="Universidad Técnica Nacional" style="width:135px;height:46px"></span></div><div style="flex:1 1 320px"><p style="margin:0 0 6px"><b>VEMAT</b> · creado por el estudiante <b>Christofer Hernández García</b> · Ingeniería en Tecnologías de la Información, Universidad Técnica Nacional, Sede de Guanacaste.</p><p style="margin:0">Auditoría crítica y plan de trabajo para el equipo VEMAT. Las cifras estimadas están marcadas como tales; las cifras oficiales citan su fuente.</p></div></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- datos ---------- */
+const y25=[150,128,110,72,65,60,55,70,65,50,60,75,55,45,40,50,40,50,60,65,35,45,40,60,70,70,88,105,105,130,140,145,160,180,165,165,170,175,185,178,218,165];
+const y26=[85,65,35,55,30,50,35,45,35,40,60,40,40,40,45,45,35,60,65,70,65,85,80,105,165,180,220,245,255,255,320,290,310,275,285,290,270,325,385,360,470,430];
+
+const F=[
+{s:'crit',a:'Entomología',t:'Mide el clima, no al mosquito',e:'Temperatura, humedad y CO₂ son condiciones que permiten al Aedes vivir, no prueban que esté ahí. Sin agua estancada no hay larvas, y el sistema no mide agua. Tampoco distingue especies.',r:'Agregar presencia y nivel de agua, temperatura del agua (gobierna el desarrollo larvario) y una medición directa: ovitrampa con cámara que cuente huevos o sensor óptico de aleteo.'},
+{s:'crit',a:'Física de sensores',t:'Un CO₂ de 49 ppm es imposible al aire libre',e:'La atmósfera ronda 425 ppm. El Cuadro 1 reporta un mínimo de 49 ppm y el correo de la Figura 3 define como «favorable» 30–200 ppm. En campo real esa condición nunca se cumpliría, o la regla quedó invertida.',r:'Usar un sensor NDIR calibrado (tipo SCD41) y trabajar con el aumento de CO₂ sobre la línea base local, no con valores absolutos inventados.'},
+{s:'alto',a:'Entomología · referencias',t:'El CO₂ no es la señal de oviposición',e:'El CO₂ guía a la hembra hacia el hospedero para picar. La oviposición responde a compuestos volátiles de bacterias en el agua. La referencia [7] trata de infusiones vegetales, no de CO₂.',r:'Reescribir la justificación con literatura de ecología química de oviposición, o retirar el CO₂ como variable principal.'},
+{s:'crit',a:'Metodología',t:'Con datos emulados no hay validación, solo prueba de software',e:'112 registros de un nodo en laboratorio. Las reglas son deterministas: comprobar que un «si… entonces» se ejecuta no valida que detecte riesgo. Frases como «altamente viable» o «discriminó con precisión» no se sostienen.',r:'Llamarlo «prueba de integración del software» y diseñar la validación de campo con verdad de terreno (ovitrampas), sensibilidad, valor predictivo y días de anticipación.'},
+{s:'alto',a:'Integridad editorial',t:'El resumen en inglés omite que los datos eran emulados',e:'En español dice que el ESP32 «emuló» la telemetría; en inglés dice que la «transmitted». Un revisor internacional lo leerá como datos reales.',r:'Corregir el abstract: «transmitted emulated telemetry». La transparencia protege la credibilidad del proyecto.'},
+{s:'alto',a:'Estadística operativa',t:'Más probable fatiga de alertas que menos falsos positivos',e:'Una alcantarilla tropical pasa gran parte de la época lluviosa entre 25 y 30 °C y por encima de 60 % de humedad: la regla quedaría casi siempre en «Crítico». La Figura 4 muestra 33 alertas idénticas (27,3 °C; 69,3 %; 86,7 ppm), dos por día del 1 al 24 de septiembre de 2025, fuera de la ventana del lote de agosto.',r:'Eliminar duplicados, aplicar histéresis, pasar a un índice continuo (grados-día) y medir alertas por nodo-semana como indicador.'},
+{s:'med',a:'Consistencia interna',t:'Detalles que un jurado detecta',e:'Umbral 25–30 °C en métodos y 27–30 °C en resultados. Variable «Bioacústica (Hz)» en la Figura 2 nunca descrita. Fechas 1/1/2000 antes de NTP. La Figura 3 dice «Cañas» y el estudio es Nandayure. El código del informe del Ministerio difiere entre texto (ERS-079) y referencia (ERS-IT-079).',r:'Unificar umbrales, describir o quitar la bioacústica, filtrar marcas de tiempo inválidas y corregir ubicación y códigos.'},
+{s:'med',a:'Referencias',t:'Citas que no sostienen lo que se afirma',e:'[6] mezcla la obra de Hernández Sampieri, Fernández y Baptista (2014) con Hernández-Sampieri y Mendoza (2018). [14] trata detección de intrusos en redes, no falsos positivos entomológicos. [13] «de semanas a milisegundos» confunde latencia de red con latencia de respuesta sanitaria. [5] se publicó en una revista cuya editorial ha aparecido en listas de revistas cuestionables.',r:'Rehacer la bibliografía con fuentes indexadas (Scopus o Web of Science) que respalden cada afirmación.'},
+{s:'alto',a:'Epidemiología',t:'El mapa no prueba que las alcantarillas causen casos',e:'La Figura 1 muestra cercanía visual. Casos y alcantarillas se concentran donde vive la gente: es confusión por densidad de población. Además, en alcantarillas suele dominar Culex quinquefasciatus, que no transmite dengue.',r:'Análisis espacial ajustado por población (SaTScan, I de Moran) e identificación de especie en muestras de larvas.'},
+{s:'crit',a:'Radiofrecuencia',t:'No hay Wi-Fi dentro de una alcantarilla',e:'Concreto, agua y rejillas metálicas atenúan la señal y no hay red Wi-Fi en la vía pública. HTTP con JSON también gasta energía en cada envío.',r:'LoRaWAN con gateway en un techo de la UTN o la municipalidad, o NB-IoT/LTE-M si un operador lo ofrece en Cañas. Protocolo MQTT y sueño profundo entre lecturas.'},
+{s:'alto',a:'Ingeniería de campo',t:'La alcantarilla destruye electrónica',e:'Condensación a 100 % de humedad, sulfuro de hidrógeno corrosivo, crecidas súbitas que arrastran el equipo, robo y vandalismo.',r:'Caja IP68, membrana de PTFE para el sensor, barniz conformal, anclaje bajo rejilla, prueba de inmersión y sensor de inclinación contra robo.'},
+{s:'med',a:'Energía',t:'No hay presupuesto energético',e:'El artículo reconoce que no hay red eléctrica, pero no calcula consumo ni autonomía.',r:'Medir mAh por día, objetivo de 12 meses de autonomía con batería LiFePO4 y panel solar pequeño en la rejilla, o pila primaria de litio con sueño profundo.'},
+{s:'alto',a:'Seguridad informática',t:'Sin autenticación, cifrado ni trazabilidad',e:'No se describe autenticación de dispositivos ni TLS. Las alertas salen de una cuenta de Gmail. Si se cruzan datos de casos aplica la Ley 8968 de protección de datos personales.',r:'Credenciales por dispositivo, TLS, claves rotativas, bitácora de auditoría, canal institucional de alertas y acuerdo de uso de datos con el Ministerio.'},
+{s:'alto',a:'Inteligencia artificial',t:'Un modelo de lenguaje no debe decidir en salud pública',e:'El backend pide a Gemini «análisis epidemiológicos simulados». Un modelo de lenguaje puede inventar datos con total seguridad.',r:'La decisión la toma un modelo estadístico validado. El modelo de lenguaje solo redacta resúmenes que un técnico revisa y firma; se guardan las instrucciones y respuestas.'},
+{s:'crit',a:'Salud pública',t:'Una alerta sin protocolo de respuesta no salva vidas',e:'No se define quién recibe la alerta, en cuánto tiempo actúa, con qué recursos ni cómo se verifica que el criadero se eliminó.',r:'Co-diseñar con el Área Rectora el protocolo: alerta, inspección en 72 h o menos, eliminación o larvicida, verificación y registro. Medir el porcentaje de alertas atendidas.'},
+{s:'med',a:'Economía',t:'Sin costo ni comparación con alternativas',e:'Una ovitrampa manual cuesta muy poco; ya existen BG-Counter (Biogents), sensores ópticos de Irideon y trampas VECTRACK.',r:'Calcular costo por nodo-año y costo por criadero detectado; definir el nicho: puntos donde la inspección manual no llega.'},
+{s:'alto',a:'Propiedad intelectual',t:'El reloj de la patente ya corre y la versión actual no es patentable',e:'La divulgación del artículo inicia el plazo de gracia de 12 meses en Costa Rica; en Europa no existe gracia. Hay amplio arte previo y el software en sí no se patenta.',r:'Seguir la ruta de la página Propiedad intelectual: fecha cero, marca, derechos de autor, y patente o modelo de utilidad solo para lo nuevo de VEMAT 2.0.'},
+{s:'med',a:'Legal y permisos',t:'El alcantarillado es infraestructura municipal',e:'Instalar equipos requiere autorización de la municipalidad, coordinación con el Ministerio y claridad sobre responsabilidad y seguros.',r:'Acuerdo del Concejo Municipal de Cañas y carta de entendimiento UTN–Ministerio antes de instalar el primer nodo.'}
+];
+
+const DIFF=[['Señal principal','Temperatura, humedad y CO₂ del aire','Huevos contados en ovitrampa inteligente y presencia de agua; aire como contexto'],['Comunicación','Wi-Fi + HTTP','LoRaWAN + MQTT; NB-IoT si hay cobertura'],['Energía','No resuelta','Batería LiFePO4 con sueño profundo (unos 2 años estimados); panel solar solo si la medición real lo exige'],['Lógica','Tres reglas fijas','Índice de riesgo con rezagos y grados-día, calibrado con el piloto'],['Datos','MySQL','Base de series de tiempo + API estándar OGC SensorThings'],['Alertas','Correo desde Gmail','Canal institucional, WhatsApp o SMS, con protocolo y bitácora'],['IA','Gemini genera análisis','Modelo estadístico decide; IA solo redacta con revisión humana'],['Validación','112 registros emulados','12 meses en campo con zonas de control']];
+
+const BOM=[['Microcontrolador + radio','Heltec WiFi LoRa 32 V3 (ESP32-S3 + SX1262) o RAK4631','Heltec · China / RAKwireless · China','20–30'],['Temperatura y humedad del aire','Sensirion SHT45 con tapa de PTFE','Sensirion · Suiza','10–15'],['CO₂ (opcional, contexto)','Sensirion SCD41 (NDIR fotoacústico)','Sensirion · Suiza','40–60'],['Temperatura del agua','DS18B20 sumergible','Analog Devices (diseño) · genérico','3–5'],['Presencia y nivel de agua','JSN-SR04T ultrasónico impermeable o sensor capacitivo','Genérico · China','8–12'],['Ovitrampa inteligente','Cámara OV5640 + iluminación IR + paleta de oviposición','Genérico; modelo de conteo con Edge Impulse','15–25'],['Energía','Panel 6 W + LiFePO4 6 Ah + cargador MPPT','Genérico','35–50'],['Caja y protección','Policarbonato IP68 + respiradero PTFE + barniz conformal','Genérico','20–35'],['Gateway (1 cada 2–5 km)','RAK7268V2 WisGate Edge Lite 2','RAKwireless','200–300 c/u']];
+
+const PH=[
+{n:'F0 Preparar',a:0,b:2,c:'k',d:'Artículo corregido; fecha cero de divulgación; marca presentada; carta UTN–Ministerio firmada',g:'Carta de entendimiento firmada',p:'≈ 2 000 USD'},
+{n:'F1 Hardware 2.0',a:1,b:5,c:'k',d:'5 nodos VEMAT 2.0 en banco de pruebas; calibración contra referencia; prueba de inmersión',g:'30 días seguidos sin falla en alcantarilla de prueba',p:'≈ 4 000 USD'},
+{n:'F2 Piloto de campo',a:5,b:17,c:'r',d:'20 nodos + 10 controles en Cañas y Carmona; ovitrampas semanales; protocolo de respuesta activo',g:'Correlación con ovitrampas y anticipación de 14 días o más',p:'≈ 15 000 USD'},
+{n:'F3 Publicar y regionalizar',a:15,b:21,c:'k',d:'Artículo en revista indexada; presentación a Vigilancia de la Salud; plan para la región Chorotega (100 nodos)',g:'Aceptación del artículo y aval del Ministerio',p:'≈ 60 000 USD'},
+{n:'F4 OPS y multipaís',a:20,b:25,c:'k',d:'Cooperación técnica OPS; segundo país piloto; registro como Bien Público Digital; propuesta a la Iniciativa Mundial de la OMS',g:'Datos de 2 países comparables',p:'Donantes'}
+];
+const MONTHS=['dic 26','mar 27','jun 27','sep 27','dic 27','mar 28','jun 28','sep 28','dic 28'];
+
+const STEPS=[
+['Área Rectora de Salud de Cañas y de Nandayure','Reunión técnica con un resumen de dos páginas: problema, qué se corrigió del prototipo y qué se pide (acceso a índices de ovitrampas y acompañamiento de técnicos de vectores).'],
+['Universidad Técnica Nacional','Inscribir VEMAT como proyecto de investigación o extensión, con un profesor responsable y aval de la oficina de propiedad intelectual.'],
+['Municipalidad de Cañas','Solicitud al Concejo Municipal para instalar nodos en el pluvial; ofrecer los datos a Gestión Ambiental como beneficio.'],
+['Dirección Regional de Rectoría de la Salud Chorotega','Presentar el protocolo de piloto para que la región lo respalde y lo integre a su plan contra arbovirus.'],
+['INCIENSA y Dirección de Vigilancia de la Salud','Acompañamiento científico: identificación de especie, revisión del diseño y acuerdo de uso de datos agregados de casos.'],
+['Despacho del Ministro de Salud','Ir con resultados de al menos una estación lluviosa, no con la idea. Pedir inclusión en la estrategia nacional contra arbovirus.'],
+['OPS/OMS Costa Rica','Solicitar cooperación técnica y vinculación con el programa regional de arbovirus de la OPS en Washington.'],
+['Segundo país y publicación','Replicar con un socio en otro país de Centroamérica; publicar ambos resultados en revista indexada de acceso abierto.'],
+['OMS, Iniciativa Mundial contra los Arbovirus','Enviar evidencia multipaís, código abierto y costos a glai@who.int; registrar VEMAT como Bien Público Digital.']];
+
+const BUD=[['Trabajo de campo y estipendios',6000],['Nodos (20 × 200 USD)',4000],['Contingencia (10 %)',1900],['Publicación de acceso abierto',2500],['Propiedad intelectual (marca, registros, asesoría)',3000],['Ovitrampas y laboratorio',1500],['Repuestos (20 %)',900],['Gateways (2)',600],['Nube 12 meses',600]];
+
+const IPS=[
+['Fecha cero','Documente la fecha de la primera presentación pública del póster o artículo. Desde ahí corren 12 meses en Costa Rica y Estados Unidos.'],
+['Bitácora de invención','Guarde el historial de código, fotos del prototipo y versiones fechadas. Firme una declaración de invención ante la UTN.'],
+['Titularidad','Revise el reglamento de propiedad intelectual de la UTN y acuerde por escrito la participación de estudiantes, profesores y universidad.'],
+['Búsqueda de anterioridades','En WIPO PATENTSCOPE, Espacenet y Google Patents con términos como «smart ovitrap», «mosquito surveillance IoT», «storm drain».'],
+['Marca VEMAT','Buscar en la Base Mundial de Marcas de la OMPI y presentar en el Registro de la Propiedad Intelectual de Costa Rica (clases 9, 42 y 44).'],
+['Derechos de autor','Registrar el software (firmware, backend, panel) en el Registro de Derechos de Autor y Conexos.'],
+['Patente o modelo de utilidad','Solo para lo nuevo de VEMAT 2.0. Presentar en Costa Rica antes de que venza el plazo de gracia.'],
+['Tratado PCT','Dentro de 12 meses desde la solicitud nacional, presentar la solicitud internacional; el Registro Nacional es oficina receptora del PCT.'],
+['Fases nacionales','Al mes 30, elegir países según carga de dengue y mercado (por ejemplo Brasil, México, Colombia, India, Indonesia).']];
+
+const IP=[['Nombre y logo VEMAT','Marca registrada','Garantiza calidad cuando otros fabriquen'],['Software','Derechos de autor + licencia Apache 2.0','Adopción por ministerios y contribuciones externas'],['Diseño del hardware','Licencia CERN-OHL-S, o patente si hay novedad real','Fabricación local en otros países'],['Ovitrampa inteligente sellada','Patente o modelo de utilidad (si supera la búsqueda)','Activo negociable con fabricantes'],['Modelo de riesgo calibrado','Publicación científica (divulgación defensiva)','Impide que un tercero lo patente'],['Datos del piloto','Acuerdo de datos con el Ministerio','Respeta la Ley 8968 y da confianza']];
+
+const ROLES=[
+['Director científico','Profesor con formación en epidemiología o entomología (UTN o universidad aliada)','Diseño del piloto, ética, publicación'],
+['Líder técnico','Christofer Hernández García (estudiante, autor de VEMAT), con el profesor Franklin Chavez Baldodano y el Director Cassius Bastos Luna','Arquitectura, firmware, integración'],
+['Hardware y campo','2 estudiantes de electrónica o mecatrónica','Nodos, cajas, instalación, mantenimiento'],
+['Datos y modelos','1 estudiante de TI + asesor en estadística','Índice de riesgo, tablero, análisis espacial'],
+['Operación en campo','Estudiantes en horas de acción social + técnicos del Área Rectora','Lectura semanal de ovitrampas, registro'],
+['Alianzas y fondos','Estudiante o egresado MBA','Convocatorias, convenios, presupuesto'],
+['Legal y propiedad intelectual','Estudiante de Derecho + oficina de la UTN','Marca, registros, convenios, datos'],
+['Consejo asesor','Área Rectora, INCIENSA, OPS, entomólogo externo','Puertas de fase y validación externa']];
+
+const RACI=[['Diseño del piloto','A','C','R','I','C','I'],['Especificación de hardware','C','A','I','I','I','I'],['Protocolo de respuesta a alertas','C','R','I','C','A','I'],['Acuerdo de datos','C','I','R','C','A','C'],['Solicitudes de fondos','C','C','I','A','I','C'],['Estrategia de propiedad intelectual','C','R','I','C','I','A'],['Publicación científica','A','R','R','I','C','I']];
+
+const OKR=[['Ganar al aliado local','Carta de entendimiento con el Área Rectora de Cañas','Firmada al 31 mar 2027','Alianzas'],['Ganar al aliado local','Acuerdo del Concejo Municipal para instalar nodos','Aprobado','Alianzas'],['Hardware que sobreviva','Nodos 2.0 con 30 días continuos en alcantarilla de prueba','5 de 5','Hardware'],['Hardware que sobreviva','Autonomía energética medida','≥ 6 meses proyectados','Hardware'],['Ciencia defendible','Artículo corregido y protocolo del piloto revisado por el consejo','Entregado','Dir. científico'],['Dinero para el piloto','Solicitudes presentadas','3 o más; 21 000 USD buscados','Alianzas']];
+
+const KPI=[['Días de anticipación','Días entre la alerta VEMAT y el aumento del índice de ovitrampas o de casos','≥ 14 días','Es la razón de ser de una alerta temprana'],['Sensibilidad','Semanas positivas en ovitrampa que VEMAT detectó','≥ 80 %','Que no se escapen criaderos'],['Valor predictivo positivo','Alertas confirmadas con huevos o larvas','≥ 60 %','Que el técnico confíe en la alerta'],['Alertas atendidas en 72 h','Alertas con inspección registrada a tiempo','≥ 70 %','Mide la cadena de respuesta, no el sensor'],['Criaderos eliminados por alerta','Criaderos confirmados y eliminados','Línea base en el piloto','Impacto directo y comunicable'],['Disponibilidad del nodo','Tiempo con datos válidos','≥ 95 %','Sin datos no hay vigilancia'],['Autonomía','Meses sin cambiar batería','≥ 12 meses','Define el costo de operación'],['Costo por nodo-año','Hardware amortizado + mantenimiento + nube','≤ 150 USD','Condición para vender a gobiernos'],['Diferencia en índice de ovitrampas','Zona intervenida frente a control','Reducción medible','Evidencia de impacto entomológico']];
+
+const PROV=[['Alajuela',3417],['Guanacaste',1432],['San José',1233],['Puntarenas',1204]];
+const GLOB=[['2000',0.505],['2023',7],['2024',14.6]];
+const FUN=[['Alertas emitidas',48],['Inspeccionadas en 72 h',36],['Criadero confirmado',24],['Criadero eliminado',21]];
+
+const C=[
+{st:'Etapa 1 · Local: Cañas y Nandayure',rows:[
+['Área Rectora de Salud de Cañas (Ministerio de Salud)','Permiso técnico, ovitrampas, protocolo','ars.canas@misalud.go.cr','(506) 4003-7600','Diagonal a esquina suroeste del Cementerio de Cañas, contiguo a la Clínica'],
+['Área Rectora de Salud de Nandayure','Autora del informe de riesgo de Carmona; piloto en Carmona','ars.nandayure@misalud.go.cr','(506) 4003-7760','300 m sur del Banco Nacional, Nandayure'],
+['Municipalidad de Cañas','Permiso de instalación en el pluvial','info@municanas.go.cr','(506) 2690-4000','Avenida 1, Calle 0, Cañas'],
+['Alcalde de Cañas, Alexander Elizondo Duarte (según directorio municipal)','Apoyo político local','alexander.elizondo@municanas.go.cr','2690-4000 ext. 4011','Municipalidad de Cañas'],
+['UTN Sede Guanacaste','Casa académica del proyecto','infoguanacaste@utn.ac.cr','(506) 2668-3500','Corobicí, Cañas'],
+['UTN Extensión y Acción Social, Guanacaste','Horas de acción social para trabajo de campo','vía la sede','2668-3500 ext. 5051 / 5053','Cañas']]},
+{st:'Etapa 2 · Nacional: Costa Rica',rows:[
+['Ministerio de Salud, Ministro Dr. Alexander Sánchez Cabo (2026–2030)','Inclusión en la estrategia nacional','vía ministeriodesalud.go.cr y la Dirección Regional','Central del Ministerio','San José'],
+['Viceministro de Salud, Juan Carlos Esquivel Sánchez','Seguimiento técnico-político','vía despacho','—','San José'],
+['INCIENSA, Dirección de Investigación','Validación científica, identificación de especie','info_die@inciensa.sa.cr','(506) 2279-9911','Tres Ríos, Cartago'],
+['MICITT, Dirección de Innovación','Política de innovación, programas','innovacion@micitt.go.cr','(506) 2539-2200','San José'],
+['Promotora Costarricense de Innovación e Investigación','Fondos no reembolsables','vía promotora.go.cr/web/contacto','(506) 2216-1500','San José'],
+['Registro de la Propiedad Intelectual (Registro Nacional)','Marca, derechos de autor, patente, PCT','caticr@rnp.go.cr (centro de atención; confirmar)','(506) 2202-0885','Zapote, San José'],
+['Dip. Nayuribe Guadamuz Rosales (Pueblo Soberano, Guanacaste)','Respaldo legislativo regional','nayuribe.guadamuz@asamblea.go.cr','Asamblea Legislativa','San José'],
+['Dip. Daniel Siézar Cárdenas (Pueblo Soberano, Guanacaste)','Respaldo legislativo regional','daniel.siezar@asamblea.go.cr','Asamblea Legislativa','San José'],
+['Dip. Cindy Murillo Artavia (Pueblo Soberano, Guanacaste)','Respaldo legislativo regional','cindy.murillo@asamblea.go.cr','Asamblea Legislativa','San José'],
+['Dip. Ronald Campos Villegas (PLN, Guanacaste)','Respaldo legislativo regional','ronald.campos@asamblea.go.cr','Asamblea Legislativa','San José'],
+['Dip. Karol Vanessa Matamoros Montoya (PLN, Guanacaste)','Respaldo legislativo regional','karol.matamoros@asamblea.go.cr','Asamblea Legislativa','San José']]},
+{st:'Etapa 3 · Regional y mundial',rows:[
+['OPS/OMS Costa Rica, Representante Dr. Alfonso Tenorio','Cooperación técnica y puente a la OPS regional','correocr@paho.org','(506) 2521-7045','Calle 16, Av. 6 y 8, San José'],
+['OMS, Iniciativa Mundial contra los Arbovirus (GLAI)','Destino final de la evidencia multipaís','glai@who.int','—','20 Avenue Appia, Ginebra, Suiza'],
+['Centro Colaborador OMS en Arbovirus y Vectores (NEA, Singapur)','Referencia técnica en vigilancia de Aedes','vía nea.gov.sg','—','Singapur'],
+['Grand Challenges Canada, programa Nexa','Financiamiento clima y salud (incluye América Latina)','vía grandchallenges.ca/apply-for-funding','—','Toronto, Canadá'],
+['OMPI, perfil de Costa Rica','Información PCT y marcas','vía wipo.int','(+506) 2202-0777 (oficina nacional)','Ginebra / San José']]},
+{st:'Etapa 4 · Tecnología e industria',rows:[
+['Biogents AG (BG-Counter 2, trampas BG)','Comparación, posible socio de validación','info@biogents.com','—','Regensburg, Alemania'],
+['Irideon S.L. (sensor óptico de mosquitos)','Sensor de aleteo, posible integración','formulario en irideon.es/contact','—','Av. Francesc Cambó 17, Barcelona, España'],
+['RAKwireless (LoRaWAN)','Nodos y gateways','inquiry@rakwireless.com','—','Hong Kong / Shenzhen'],
+['Proyecto VECTRACK (E4Warning)','Trampas inteligentes, referencia de diseño','vía e4warning.eu','—','España']]}
+];
+
+const FUND=[['Promotora Costarricense de Innovación e Investigación','No reembolsable','Fondos nacionales para innovación con universidades','F0–F2','promotora.go.cr'],['MICITT','Programas y premios','Innovación pública y transformación digital','F0–F2','micitt.go.cr'],['Grand Challenges Canada, Nexa','Subvención','Clima y salud; enfoque en enfermedades transmitidas por mosquitos','F2–F3','grandchallenges.ca'],['UNICEF Venture Fund','Capital semilla sin participación','Invierte en tecnología de código abierto para impacto','F2–F3','unicefventurefund.org'],['Wellcome','Subvención de investigación','Clima y salud, enfermedades infecciosas','F3–F4','wellcome.org'],['Fundación Gates, Grand Challenges','Subvención','Salud global e innovación en vigilancia','F3–F4','gcgh.grandchallenges.org'],['BID Lab','Capital y subvención','Emprendimiento de impacto en América Latina','F3–F4','bidlab.org'],['IVCC','Consorcio de desarrollo','Herramientas de control vectorial; aliado más que financiador','F4','ivcc.com'],['OPS','Cooperación técnica','Escalamiento con ministerios de la región','F3–F4','paho.org']];
+
+const HW=[['BG-Counter 2','Conteo automático de mosquitos sobre trampa BG','Biogents · Regensburg, Alemania','Referencia de precisión; socio de validación','info@biogents.com'],['Sensor óptico Irideon','Clasifica género y sexo por aleteo con IA','Irideon · Barcelona, España','Medición directa de Aedes frente a Culex','irideon.es/contact'],['VECTRACK','Trampa inteligente con sensor y conectividad','Consorcio europeo (E4Warning)','Ideas de diseño y benchmarking','e4warning.eu'],['Trampa con cámara e IA de USF','Fotografía e identificación de especie','Universidad del Sur de Florida (licenciable)','Posible licencia o colaboración','usf.technologypublisher.com'],['RAK4631 / RAK7268V2','Nodo y gateway LoRaWAN','RAKwireless · China','Comunicación de bajo consumo','inquiry@rakwireless.com'],['SHT45 / SCD41','Sensores de humedad, temperatura y CO₂','Sensirion · Suiza','Sensores calibrados de fábrica','sensirion.com'],['Edge Impulse','Entrenamiento de modelos para microcontrolador','Edge Impulse (Qualcomm)','Conteo de huevos en el nodo','edgeimpulse.com']];
+
+const AI=[['Claude (este análisis)','Coordinador y abogado del diablo; redacción de documentos','Auditoría, plan, cartas y protocolos','El equipo verifica fuentes y firma'],['Gemini Deep Research','Revisión sistemática de literatura sobre Aedes en alcantarillas y trampas inteligentes','Matriz de 30 o más artículos con DOI','Director científico valida cada cita'],['Google Earth Engine (no es IA generativa)','Lluvia CHIRPS y temperatura de superficie para el modelo de riesgo','Series por distrito','Comparar con estaciones del IMN'],['Codex','Firmware LoRaWAN, sueño profundo, pruebas automáticas y backend','Repositorio con pruebas que pasan','Revisión de código por el líder técnico'],['DeepSeek','Segunda opinión independiente sobre el diseño estadístico','Crítica del protocolo y del tamaño de muestra','Se contrasta con la de Claude; diferencias se discuten en comité'],['Edge Impulse','Modelo de conteo de huevos en el nodo','Modelo cuantizado para ESP32-S3','Validar contra conteo manual'],['R, QGIS, SaTScan (sin IA)','Análisis estadístico y espacial','Resultados reproducibles','Código y datos publicados']];
+
+const PR=[
+['Gemini: revisión de literatura','Actúa como entomólogo médico. Haz una revisión sistemática (2010–2026) sobre: 1) Aedes aegypti y Aedes albopictus en alcantarillado pluvial urbano en América Latina; 2) trampas y sensores automáticos de mosquitos validados en campo; 3) variables ambientales con poder predictivo para índices de ovitrampas. Para cada artículo da: cita completa, DOI, país, diseño, tamaño de muestra, resultado principal y limitación. Señala explícitamente cuando no encuentres evidencia. No inventes DOIs.'],
+['DeepSeek: segunda opinión estadística','Revisa críticamente este protocolo de piloto: 20 alcantarillas instrumentadas y 10 controles en Cañas y Carmona (Costa Rica), 12 meses, ovitrampas semanales como verdad de campo, desenlaces: correlación índice-huevos, sensibilidad, valor predictivo positivo y días de anticipación frente a casos. 1) ¿Es suficiente la muestra? Estima potencia con supuestos explícitos. 2) ¿Qué sesgos y confusores faltan? 3) ¿Qué modelo usarías (GAM, binomial negativa con rezagos, modelo mixto)? 4) ¿Qué resultado haría que el proyecto deba detenerse?'],
+['Codex: firmware del nodo','Escribe firmware para Heltec WiFi LoRa 32 V3 (ESP32-S3 + SX1262) con LoRaWAN OTAA en banda US915 o AU915 según la regulación de Costa Rica (verifícalo). Cada 15 min: leer SHT45 (I2C), DS18B20 (1-Wire) y JSN-SR04T; calcular presencia de agua; enviar carga útil binaria compacta solo si cambia el estado o cada 2 h; sueño profundo entre lecturas. Incluye medición de batería, contador de reinicios, pruebas unitarias de la codificación y un decodificador para The Things Stack.']];
+
+const SRC=[
+['Ministerio de Salud de Costa Rica, Boletín Epidemiológico N.º 41 de 2026 (arbovirosis)','https://ministeriodesalud.go.cr/index.php/biblioteca-de-archivos-left/documentos-ministerio-de-salud/material-informativo/material-publicado/boletines/boletines-vigilancia-vs-enfermedades-de-transmision-vectorial/boletines-epidemiologicos-2026/11307-boletin-epidemiologico-n-41-5/file'],
+['Infobae, «Costa Rica acumula más de 8000 casos de dengue…», 6 de diciembre de 2026','https://www.infobae.com/costa-rica/2026/12/06/costa-rica-acumula-mas-de-8000-casos-de-dengue-y-analistas-preven-un-mayor-repunte-en-2027-por-el-nino/'],
+['OPS, Actualización epidemiológica dengue y chikungunya, octubre de 2026','https://www.paho.org/sites/default/files/2026/10/2026-20-octubre-phe-dengue-chkvfinal-es.pdf'],
+['OMS, nota descriptiva Dengue y dengue grave','https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue'],
+['Haider N. et al., «Global dengue epidemic worsens with record 14 million cases…», IJID 2025','https://doi.org/10.1016/j.ijid.2025.107940'],
+['OMS, Iniciativa Mundial contra los Arbovirus','https://www.who.int/initiatives/global-arbovirus-initiative'],
+['Presidencia de Costa Rica, gabinete: Ministerio de Salud','https://www.presidencia.go.cr/gabinete/ministerio-de-salud'],
+['Asamblea Legislativa, diputaciones por provincia 2026–2030','https://www.asamblea.go.cr/Diputados/SitePages/Diputados_Provincia_2026-2030.aspx'],
+['Ministerio de Salud, directorio de Áreas Rectoras','https://ministeriodesalud.go.cr/ciudadanos/consultas_web/consultas_directorio_nc.php?pagina=10&busqueda='],
+['Municipalidad de Cañas, directorio','https://www.municanas.go.cr/index.php/contactenos/lista-de-contactos'],
+['UTN, contacto','https://www.utn.ac.cr/contacto-utn'],
+['OPS, países y centros','https://www.paho.org/es/paises-centros'],
+['INCIENSA, directorio interno','https://www.inciensa.sa.cr/directorio-interno/'],
+['Registro Nacional, Propiedad Intelectual','https://www.rnpdigital.com/registro_propiedad_intelectual/index.htm'],
+['Ley 6867 de Patentes (WIPO Lex)','https://www.wipo.int/wipolex/en/legislation/details/9125'],
+['Promotora Costarricense de Innovación e Investigación, contacto','https://www.promotora.go.cr/web/contacto/contacto'],
+['Grand Challenges Canada, convocatorias','https://www.grandchallenges.ca/apply-for-funding/'],
+['Biogents, BG-Counter 2','https://eu.biogents.com/bg-counter/'],
+['IRTA, trampa que clasifica mosquitos por su zumbido (Irideon)','https://www.irta.cat/en/noticia/a-smart-trap-classifies-mosquitoes-by-sex-and-genus-based-on-their-buzzing-sound/'],
+['E4Warning, trampas VECTRACK','https://www.e4warning.eu/2024/07/12/vectrack-smart-traps-enhancing-mosquito-surveillance-with-cutting-edge-technology/']];
+
+/* ---------- render ---------- */
+const sevName={crit:'Crítico',alto:'Alto',med:'Medio'};
+const tallyHTML=F.map(f=>`<i class="c-${f.s}" title="${esc(f.t)}"></i>`).join('');
+$('#tally0').innerHTML=tallyHTML;$('#tally1').innerHTML=tallyHTML;
+const drawFinds=k=>{$('#finds').innerHTML=F.map((f,i)=>({f,i})).filter(o=>k==='all'||o.f.s===k).map(({f,i})=>`<div class="find"><div><span class="tag t-${f.s}">${sevName[f.s]}</span><span class="ar">${i+1}. ${esc(f.a)}</span></div><div><h3>${esc(f.t)}</h3><p>${esc(f.e)}</p></div><div class="rec"><p><b>Corrección:</b> ${esc(f.r)}</p></div></div>`).join('')};
+drawFinds('all');
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));drawFinds(b.dataset.f)}));
+
+const rows=(arr,num)=>arr.map(r=>'<tr>'+r.map((c,i)=>`<td${num&&num.includes(i)?' class="n"':''}>${esc(c)}</td>`).join('')+'</tr>').join('');
+$('#tDiff').innerHTML=rows(DIFF);
+$('#tBom').innerHTML=rows(BOM,[3]);
+$('#tIP').innerHTML=rows(IP);
+$('#tKpi').innerHTML=rows(KPI);
+$('#tOkr').innerHTML=rows(OKR);
+$('#tAi').innerHTML=rows(AI);
+$('#tRaci').innerHTML=RACI.map(r=>'<tr>'+r.map((c,i)=>i?`<td style="text-align:center;font-weight:${c==='A'?700:400};color:${c==='A'?'var(--brand)':'inherit'}">${c}</td>`:`<td>${esc(c)}</td>`).join('')+'</tr>').join('');
+$('#tFund').innerHTML=FUND.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="nw">${esc(r[3])}</td><td><a href="https://${esc(r[4])}">${esc(r[4])}</a></td></tr>`).join('');
+$('#tHw').innerHTML=HW.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td class="addr">${esc(r[4])}</td></tr>`).join('');
+$('#tPhases').innerHTML=PH.map(p=>`<tr><td><b>${esc(p.n)}</b></td><td>${esc(p.d)}</td><td>${esc(p.g)}</td><td class="nw">${esc(p.p)}</td></tr>`).join('');
+$('#steps').innerHTML=STEPS.map((s,i)=>`<li class="${i<2?'r':''}"><b>${esc(s[0])}.</b> ${esc(s[1])}</li>`).join('');
+$('#ipSteps').innerHTML=IPS.map((s,i)=>`<li class="${i<3?'r':''}"><b>${esc(s[0])}.</b> ${esc(s[1])}</li>`).join('');
+$('#roles').innerHTML=ROLES.map(r=>`<div class="panel"><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p><p class="note">Responde por: ${esc(r[2])}</p></div>`).join('');
+
+const TOT=25;
+$('#gMonths').innerHTML=MONTHS.map(m=>`<span>${m}</span>`).join('');
+$('#gMonths').style.marginLeft='calc(min(15em,30%) + 14px)';
+$('#gantt').innerHTML=PH.map(p=>`<div>${esc(p.n)}</div><div class="trk"><div class="seg ${p.c}" style="left:${p.a/TOT*100}%;width:${(p.b-p.a)/TOT*100}%"></div><div class="gate" style="left:calc(${p.b/TOT*100}% - 2px)"></div></div>`).join('');
+
+const hbars=(el,arr,fmt,cls)=>{const mx=Math.max(...arr.map(a=>a[1]));$(el).innerHTML=arr.map((a,i)=>`<div class="hb"><span>${esc(a[0])}</span><div class="bar ${typeof cls==='function'?cls(a,i):cls}" style="width:${a[1]/mx*100}%"></div><span class="v">${fmt(a[1])}</span></div>`).join('')};
+const nf=n=>n.toLocaleString('es-CR');
+hbars('#budget',BUD,n=>nf(n)+' USD',(a,i)=>i===0?'k':'');
+hbars('#prov',PROV,nf,a=>a[0]==='Guanacaste'?'r':'');
+hbars('#glob',GLOB,n=>(n<1?n.toFixed(1):n.toLocaleString('es-CR'))+' M',a=>a[0]==='2024'?'r':'k');
+hbars('#funnel',FUN,nf,(a,i)=>i===3?'r':'k');
+
+$('#contacts').innerHTML=C.map(g=>`<h3>${esc(g.st)}</h3><div class="scroll"><table class="stack"><thead><tr><th>Institución o persona</th><th>Para qué</th><th>Correo</th><th>Teléfono</th><th>Ubicación</th></tr></thead><tbody>${g.rows.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td class="addr">${r[2].includes('@')&&!r[2].includes(' ')?`<a href="mailto:${esc(r[2])}">${esc(r[2])}</a>`:esc(r[2])}</td><td class="nw">${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join('')}</tbody></table></div>`).join('');
+
+$('#prompts').innerHTML=PR.map((p,i)=>`<h4>${esc(p[0])}</h4><button class="copy" type="button" data-i="${i}">Copiar</button><pre id="pr${i}">${esc(p[1])}</pre>`).join('');
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(PR[+b.dataset.i][1]);b.textContent='Copiado'}catch(e){b.textContent='Seleccione el texto y copie'}setTimeout(()=>b.textContent='Copiar',2000)}));
+
+const KIT=[['1. Carta al Área Rectora de Cañas','Dirección del Área Rectora de Salud de Cañas (copia: Nandayure)','Semana 1','Documento 2'],['2. Resumen ejecutivo de una página','Toda institución que reciba una carta','Semana 1','Gráfico de dengue 2025–2026 de este sitio'],['3. Agenda de la primera reunión','Equipo VEMAT y Área Rectora','Al confirmar la cita','Documento 2 impreso'],['4. Solicitud al Concejo Municipal de Cañas','Concejo Municipal y Alcaldía de Cañas','Después de la reunión con el Área Rectora','Documento 2 y aval del Área Rectora si se obtiene'],['5. Borrador de carta de entendimiento','Asesoría legal de la UTN y del Ministerio de Salud','Semanas 3–6','Protocolo del piloto'],['6. Resumen del artículo corregido (ES/EN)','Revista o congreso donde se envíe la versión corregida','Antes de cualquier nueva presentación','—']];
+$('#tKit').innerHTML=rows(KIT);
+const DOCS=[
+['1. Carta al Área Rectora de Salud de Cañas',`Cañas, Guanacaste, ____ de __________ de 202__
+
+Señor(a)
+________________________________
+Director(a)
+Área Rectora de Salud de Cañas
+Ministerio de Salud
+Correo: ars.canas@misalud.go.cr
+
+Con copia: Dirección del Área Rectora de Salud de Nandayure (ars.nandayure@misalud.go.cr)
+
+Asunto: Solicitud de reunión técnica — proyecto VEMAT de vigilancia de criaderos crípticos de Aedes en alcantarillado pluvial
+
+Estimado(a) señor(a):
+
+Reciba un cordial saludo. Somos un equipo de estudiantes y docentes de la Universidad Técnica Nacional, Sede de Guanacaste, que desarrolla VEMAT, un sistema de bajo costo para vigilar criaderos de mosquitos en puntos del alcantarillado pluvial donde la inspección manual es difícil.
+
+El proyecto parte del informe de estratificación de riesgo por arbovirus del Área Rectora de Nandayure (2024), que asocia los casos de dengue del distrito de Carmona con la red pluvial. Ya contamos con una plataforma de software probada en laboratorio. Somos conscientes de que esa prueba no sustituye la validación de campo y por eso buscamos el acompañamiento técnico de su Área Rectora.
+
+Solicitamos respetuosamente una reunión de 45 minutos para:
+1. Presentar el diseño corregido del sistema (versión 2.0), que incorpora la medición de agua y una ovitrampa con conteo automático de huevos.
+2. Conocer el protocolo actual de vigilancia con ovitrampas y cómo el sistema podría complementarlo sin duplicar esfuerzos.
+3. Explorar un piloto de 12 meses en alcantarillas del cantón, con lectura semanal de ovitrampas como referencia de comparación.
+
+No solicitamos recursos económicos al Área Rectora. Toda la información se manejará de forma agregada y conforme a la Ley 8968, y los resultados se compartirán primero con el Ministerio de Salud.
+
+Adjuntamos un resumen ejecutivo de una página. Quedamos atentos a la fecha y hora que mejor se ajusten a su agenda.
+
+Atentamente,
+
+________________________________
+Nombre del docente responsable
+Carrera de Ingeniería en Tecnologías de la Información
+Universidad Técnica Nacional, Sede de Guanacaste
+Correo institucional: ________________  Teléfono: ________________
+
+________________________________
+Nombre del estudiante investigador
+Correo institucional: ________________`],
+['2. Resumen ejecutivo de una página',`VEMAT — Vigilancia de criaderos crípticos de Aedes en alcantarillado pluvial
+Universidad Técnica Nacional, Sede de Guanacaste
+
+EL PROBLEMA
+• A la semana epidemiológica 46 de 2026, Costa Rica acumula 8 673 casos de dengue, 75 % más que en el mismo periodo de 2025; Guanacaste suma 1 432 casos (Ministerio de Salud).
+• Las alcantarillas pluviales son criaderos de difícil acceso: la inspección y las ovitrampas manuales no llegan a ellas con la frecuencia necesaria.
+
+LA PROPUESTA
+Un nodo de bajo costo, instalado bajo la rejilla pluvial, que:
+• detecta presencia de agua y su temperatura (condición necesaria para larvas);
+• cuenta huevos en una ovitrampa con cámara (medición directa del vector);
+• registra temperatura y humedad como contexto;
+• envía datos por LoRaWAN, con batería y panel solar, sin depender de red eléctrica ni Wi-Fi.
+La plataforma genera una alerta solo cuando hay agua y evidencia de oviposición, y la entrega al Área Rectora con un protocolo de respuesta acordado.
+
+ESTADO ACTUAL
+• Plataforma de software (nodo, API, base de datos, panel, alertas) probada en laboratorio con datos emulados.
+• Versión 2.0 de hardware en diseño. Aún no hay validación de campo: ese es el objetivo del piloto.
+
+PILOTO PROPUESTO (12 MESES)
+• 20 alcantarillas con nodo en Cañas y Carmona y 10 alcantarillas de control solo con ovitrampa.
+• Referencia de comparación: lectura semanal de ovitrampas e identificación de especie.
+• Indicadores: correlación con ovitrampas, sensibilidad ≥ 80 %, valor predictivo positivo ≥ 60 %, anticipación ≥ 14 días, alertas atendidas en 72 h ≥ 70 %.
+• Costo estimado: unos 21 000 USD, financiados con fondos concursables; sin costo para el Ministerio.
+
+LO QUE PEDIMOS
+• Acompañamiento técnico del Área Rectora y acceso a los índices de ovitrampas de las zonas del piloto.
+• Co-diseño del protocolo de respuesta a alertas.
+
+Contacto: ________________ · ________________ · UTN Sede Guanacaste, Corobicí, Cañas · 2668-3500`],
+['3. Agenda de la primera reunión (45 minutos)',`Objetivo: salir con un responsable técnico designado por el Área Rectora y una fecha de segunda reunión.
+
+0–5 min    Presentación del equipo y del objetivo de la reunión.
+5–15 min   El problema con sus propios datos: informe de estratificación de Nandayure 2024 y casos 2026.
+15–25 min  VEMAT 2.0 en una lámina: qué mide, qué no mide todavía y qué corregimos del prototipo.
+25–40 min  Escuchar. Preguntas para el Área Rectora:
+           1. ¿Cómo funciona hoy la red de ovitrampas en el cantón y con qué frecuencia se lee?
+           2. ¿Qué alcantarillas o sectores consideran de mayor riesgo y más difíciles de inspeccionar?
+           3. Si llegara una alerta, ¿quién la atendería y en cuánto tiempo es realista?
+           4. ¿Qué formato de alerta les sirve (correo institucional, WhatsApp, reporte semanal)?
+           5. ¿Qué permisos o instancias del Ministerio debemos involucrar (Dirección Regional Chorotega, Vigilancia de la Salud)?
+           6. ¿Podrían designar un técnico de vectores como enlace del piloto?
+40–45 min  Acuerdos: enlace técnico, acceso a datos, fecha de segunda reunión, siguiente paso con la Municipalidad.
+
+Después de la reunión (mismo día): enviar minuta de una página con acuerdos y responsables.
+
+No prometer: impacto en casos, fechas de despliegue sin fondos, ni exclusividad de datos.`],
+['4. Solicitud al Concejo Municipal de Cañas',`Cañas, Guanacaste, ____ de __________ de 202__
+
+Señores y señoras
+Concejo Municipal de Cañas
+Señor Alcalde Municipal
+Municipalidad de Cañas
+Correo: info@municanas.go.cr
+
+Asunto: Solicitud de autorización para instalar dispositivos de vigilancia de mosquitos en el alcantarillado pluvial del cantón (proyecto VEMAT, UTN)
+
+Estimados señores y señoras:
+
+La Universidad Técnica Nacional, Sede de Guanacaste, desarrolla el proyecto VEMAT, orientado a detectar criaderos del mosquito transmisor del dengue en el alcantarillado pluvial, en coordinación con el Área Rectora de Salud de Cañas del Ministerio de Salud.
+
+Solicitamos al Concejo Municipal:
+1. Autorizar la instalación temporal (12 meses) de hasta 30 dispositivos pequeños, anclados bajo rejillas pluviales en ubicaciones que se acordarán con el departamento municipal competente, sin obra civil ni afectación del flujo de agua.
+2. Autorizar la instalación de una antena receptora en un edificio municipal, si fuera posible.
+3. Designar un enlace técnico municipal para coordinar ubicaciones y mantenimiento.
+
+Compromisos de la UTN:
+• Asumir el costo de los equipos, su instalación, mantenimiento y retiro al finalizar el estudio.
+• No obstruir el sistema pluvial y retirar de inmediato cualquier equipo que la Municipalidad solicite.
+• Compartir con la Municipalidad los resultados y un mapa de puntos críticos para la gestión de limpieza de alcantarillas.
+• Manejar los datos conforme a la Ley 8968.
+
+Adjuntamos resumen ejecutivo del proyecto y, de contar con él, el aval del Área Rectora de Salud.
+
+Atentamente,
+
+________________________________
+Nombre y cargo del representante autorizado de la UTN
+Correo institucional: ________________  Teléfono: ________________`],
+['5. Borrador de carta de entendimiento UTN–Ministerio de Salud',`CARTA DE ENTENDIMIENTO ENTRE LA UNIVERSIDAD TÉCNICA NACIONAL Y EL MINISTERIO DE SALUD (ÁREA RECTORA DE SALUD DE CAÑAS) PARA EL PILOTO DEL PROYECTO VEMAT
+
+Borrador para revisión de las asesorías legales de ambas instituciones.
+
+PRIMERA. Objeto. Establecer la colaboración para ejecutar un estudio piloto de 12 meses que evalúe un sistema de vigilancia de criaderos de Aedes en alcantarillado pluvial del cantón de Cañas y del distrito de Carmona.
+
+SEGUNDA. Compromisos de la UTN. a) Diseñar, financiar, instalar y mantener los dispositivos. b) Elaborar el protocolo del estudio y someterlo a revisión del Área Rectora. c) Entregar reportes mensuales y un informe final. d) Retirar los equipos al finalizar.
+
+TERCERA. Compromisos del Área Rectora. a) Designar un enlace técnico. b) Facilitar, en forma agregada, los índices de ovitrampas de las zonas del estudio. c) Participar en el diseño del protocolo de respuesta a alertas. d) Atender las alertas según su capacidad operativa, sin que ello genere obligaciones adicionales a las de su función.
+
+CUARTA. Datos. Los datos ambientales son de uso compartido. Los datos de salud se entregarán solo agregados por distrito y semana, sin información personal, conforme a la Ley 8968. Ninguna parte publicará datos del Ministerio sin su autorización.
+
+QUINTA. Publicaciones. Los resultados se presentarán primero al Ministerio de Salud. Las publicaciones científicas reconocerán la participación del Área Rectora.
+
+SEXTA. Propiedad intelectual. La propiedad intelectual del sistema se rige por la normativa de la UTN. El Ministerio de Salud tendrá licencia gratuita, no exclusiva y perpetua para uso en salud pública.
+
+SÉPTIMA. Costos. La presente carta no genera erogaciones para el Ministerio de Salud.
+
+OCTAVA. Vigencia. 18 meses desde su firma, prorrogable por acuerdo escrito. Cualquiera de las partes podrá darla por terminada con 30 días de aviso.
+
+NOVENA. Enlaces. UTN: ________________. Ministerio de Salud: ________________.
+
+Firmado en ________, el ____ de __________ de 202__.
+
+________________________                ________________________
+Por la Universidad Técnica Nacional       Por el Ministerio de Salud`],
+['6. Resumen del artículo corregido (español e inglés)',`RESUMEN
+Las arbovirosis como el dengue son un reto sanitario en Costa Rica, y los criaderos en el alcantarillado pluvial escapan con frecuencia a la vigilancia entomológica manual. Este trabajo describe el diseño y la prueba de integración de software de VEMAT, un prototipo de Internet de las Cosas para el monitoreo ambiental de alcantarillas pluviales, motivado por la estratificación de riesgo del Área Rectora de Salud de Nandayure. Se empleó un enfoque de ciencia del diseño con una prueba en laboratorio: un microcontrolador ESP32 envió 112 registros emulados de temperatura, humedad relativa y CO₂ a una API REST (Node.js) con persistencia en MySQL y un panel web en React. Todos los registros se almacenaron sin pérdidas y un motor de reglas emitió alertas por correo cuando las tres variables coincidieron con umbrales predefinidos. Estos resultados demuestran el funcionamiento técnico de la cadena de datos, pero no su capacidad para detectar mosquitos o criaderos, ya que no se usaron sensores reales ni una referencia entomológica. Se proponen como trabajo futuro la medición de agua y la ovitrampa con conteo automático de huevos, la comunicación LoRaWAN y un piloto de campo de 12 meses validado contra ovitrampas.
+
+Palabras clave: Internet de las cosas; dengue; Aedes aegypti; vigilancia entomológica; alerta temprana; alcantarillado pluvial.
+
+ABSTRACT
+Arboviral diseases such as dengue are a public health challenge in Costa Rica, and breeding sites in storm drains often escape manual entomological surveillance. This work describes the design and software integration test of VEMAT, an Internet of Things prototype for environmental monitoring of storm drains, motivated by the risk stratification of the Nandayure Health Area. A design science approach with a laboratory test was used: an ESP32 microcontroller sent 112 emulated temperature, relative humidity and CO₂ records to a REST API (Node.js) with MySQL storage and a React web dashboard. All records were stored without loss, and a rule engine issued e-mail alerts when the three variables matched predefined thresholds. These results show that the data pipeline works technically, but not that it can detect mosquitoes or breeding sites, since no real sensors or entomological reference were used. Future work includes water sensing and an ovitrap with automated egg counting, LoRaWAN communication and a 12-month field pilot validated against ovitraps.
+
+Keywords: Internet of Things; dengue; Aedes aegypti; entomological surveillance; early warning; storm drains.`]];
+$('#docs').innerHTML=DOCS.map((d,i)=>`<h3>${esc(d[0])}</h3><button class="copy" type="button" data-d="${i}">Copiar</button><pre>${esc(d[1])}</pre>`).join('');
+document.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(DOCS[+b.dataset.d][1]);b.textContent='Copiado'}catch(e){b.textContent='Seleccione el texto y copie'}setTimeout(()=>b.textContent='Copiar',2000)}));
+
+/* ---------- cumpleaños ---------- */
+const bday=$('#bday'),conf=$('#conf');
+const cols=['#1c2f66','#2b4a9b','#8fb8e6','#c9def5','#e8251a'];
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+conf.innerHTML=Array.from({length:70},()=>`<i style="left:${(rnd()*100).toFixed(1)}%;background:${cols[Math.floor(rnd()*cols.length)]};--d:${(2.6+rnd()*2.4).toFixed(2)}s;--w:${(rnd()*1.2).toFixed(2)}s;--r:${Math.round(360+rnd()*540)}deg"></i>`).join('');
+const closeB=()=>{bday.hidden=true;setTimeout(()=>{conf.innerHTML=''},5000)};
+$('#bdayGo').addEventListener('click',closeB);
+bday.addEventListener('click',e=>{if(e.target===bday)closeB()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!bday.hidden)closeB()});
+$('#bdayGo').focus();
+
+/* ---------- pendientes ---------- */
+const PEND=[
+['p1','Fijar la fecha cero: primera presentación pública del póster o artículo','Propiedad intelectual','Líder técnico','Esta semana','—'],
+['p2','Designar al profesor responsable (director científico)','Equipo','UTN','Esta semana','—'],
+['p3','Llenar nombres, cargos y contactos en las cartas del kit','Alianzas','Alianzas','Esta semana','p2'],
+['p4','Enviar carta y resumen al Área Rectora de Cañas (copia a Nandayure) desde correo UTN','Alianzas','Alianzas','Esta semana','p3'],
+['p5','Corregir el artículo: abstract, CO₂, umbrales, Bioacústica, ubicación y referencias','Ciencia','Líder técnico','Esta semana','—'],
+['p6','Confirmar con SUTEL la banda LoRaWAN de Costa Rica','Hardware','Líder técnico','Esta semana','—'],
+['p7','Instalar PlatformIO y correr pio test -e native y pio run -e heltec_v3','Firmware','Líder técnico','Esta semana','—'],
+['p8','Cotizar materiales de 5 nodos y 1 gateway','Hardware','Hardware y campo','Esta semana','p6'],
+['p9','Primera reunión con el Área Rectora: enlace técnico y datos de ovitrampas','Alianzas','Alianzas','Este mes','p4'],
+['p10','Pedir cartas de apoyo: Área Rectora, UTN y Municipalidad','Fondos','Alianzas','Este mes','p9'],
+['p11','Presentar solicitud al Concejo Municipal de Cañas','Permisos','Alianzas','Este mes','p9'],
+['p12','Revisar el reglamento de propiedad intelectual de la UTN y acordar titularidad por escrito','Propiedad intelectual','Legal','Este mes','p2'],
+['p13','Buscar y presentar la marca VEMAT en el Registro Nacional','Propiedad intelectual','Legal','Este mes','p12'],
+['p14','Registrar el software en Derechos de Autor','Propiedad intelectual','Legal','Este mes','p12'],
+['p15','Revisar el protocolo con el consejo asesor y registrar el plan de análisis en OSF','Ciencia','Director científico','Este mes','p9'],
+['p16','Armar y medir el consumo real del primer nodo en banco de pruebas','Hardware','Hardware y campo','Este mes','p7, p8'],
+['p17','Presentar solicitudes de fondos (Promotora, Nexa, UNICEF Venture Fund)','Fondos','Alianzas','Este mes','p10'],
+['p18','Firmar la carta de entendimiento UTN–Ministerio de Salud','Alianzas','Director científico','Trimestre','p9, p12'],
+['p19','30 días continuos sin falla de 5 nodos en alcantarilla de prueba','Hardware','Hardware y campo','Trimestre','p11, p16'],
+['p20','Diseñar el módulo de ovitrampa con cámara y conteo de huevos','Hardware','Datos y modelos','Trimestre','p16'],
+['p21','Co-diseñar el protocolo de respuesta de 72 h con el Área Rectora','Salud pública','Director científico','Trimestre','p18'],
+['p22','Prueba de cobertura LoRaWAN en Cañas y Carmona','Hardware','Hardware y campo','Trimestre','p6, p8'],
+['p23','Seleccionar las 30 alcantarillas junto con el Área Rectora y la Municipalidad','Campo','Director científico','Trimestre','p11, p18']];
+const PK='vemat-pend-v1';
+let pdone={};try{pdone=JSON.parse(localStorage.getItem(PK)||'{}')}catch(e){pdone={}}
+let pf='all';
+const drawPend=()=>{const list=PEND.filter(p=>pf==='all'||p[4]===pf);
+$('#tPend').innerHTML=list.map(p=>`<tr${pdone[p[0]]?' style="opacity:.55"':''}><td><input type="checkbox" id="cb_${p[0]}" data-k="${p[0]}" ${pdone[p[0]]?'checked':''} style="width:22px;height:22px;accent-color:var(--red)" aria-label="Marcar como hecha"></td><td>${pdone[p[0]]?'<s>':''}${esc(p[1])}${pdone[p[0]]?'</s>':''}</td><td>${esc(p[2])}</td><td>${esc(p[3])}</td><td class="nw">${p[4]==='Esta semana'?'<span class="tag t-crit">Esta semana</span>':esc(p[4])}</td><td>${esc(p[5])}</td></tr>`).join('');
+const d=PEND.filter(p=>pdone[p[0]]).length;$('#pTot').textContent=PEND.length-d;$('#pDone').textContent=d;$('#pNow').textContent=PEND.filter(p=>p[4]==='Esta semana'&&!pdone[p[0]]).length;
+document.querySelectorAll('#tPend input').forEach(c=>c.addEventListener('change',()=>{if(c.checked)pdone[c.dataset.k]=1;else delete pdone[c.dataset.k];try{localStorage.setItem(PK,JSON.stringify(pdone))}catch(e){}drawPend()}))};
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{pf=b.dataset.p;document.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));drawPend()}));
+$('#pCopy').addEventListener('click',async e=>{const b=e.currentTarget;const t=PEND.map(p=>`[${pdone[p[0]]?'x':' '}] ${p[1]} — ${p[3]} — ${p[4]}`).join('\n');try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch(x){b.textContent='No se pudo copiar'}setTimeout(()=>b.textContent='Copiar lista de pendientes',2000)});
+drawPend();
+
+/* ---------- protocolo ---------- */
+$('#cpProto').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('#protoBody').innerText);b.textContent='Copiado'}catch(x){b.textContent='Seleccione el texto y copie'}setTimeout(()=>b.textContent='Copiar protocolo completo',2000)});
+
+/* ---------- calculadora de energía ---------- */
+const EF=[['sleep','Corriente en sueño profundo','µA',50],['actMa','Corriente al medir','mA',45],['actS','Duración de cada medición','s',3],['cyc','Mediciones por día','',96],['tx','Transmisiones por día','',14],['txMa','Corriente al transmitir','mA',120],['txS','Duración de la transmisión','s',0.4],['rxMa','Corriente en ventanas de recepción','mA',12],['rxS','Duración de las ventanas de recepción','s',2],['cam','Fotos de ovitrampa por día','',2],['camMa','Corriente de la cámara','mA',250],['camS','Duración de cada foto','s',8],['bat','Capacidad de la batería','mAh',6000],['use','Capacidad aprovechable','%',80]];
+$('#eIn').innerHTML=EF.map(f=>`<div class="hb" style="grid-template-columns:minmax(0,1fr) 7em 3em"><label for="e_${f[0]}">${f[1]}</label><input id="e_${f[0]}" type="number" min="0" step="any" value="${f[3]}" style="font:16px Inter,sans-serif;padding:8px;border:1px solid var(--steel);border-radius:4px;background:var(--bg);color:var(--ink);width:100%;min-height:44px"><span class="note">${f[2]}</span></div>`).join('');
+const ev=k=>Math.max(0,parseFloat($('#e_'+k).value)||0);
+const calcE=()=>{const parts=[['Sueño',ev('sleep')/1000*24],['Mediciones',ev('cyc')*ev('actMa')*ev('actS')/3600],['Radio',ev('tx')*(ev('txMa')*ev('txS')+ev('rxMa')*ev('rxS'))/3600],['Cámara',ev('cam')*ev('camMa')*ev('camS')/3600]];const tot=parts.reduce((a,p)=>a+p[1],0);const days=tot>0?ev('bat')*ev('use')/100/tot:0;
+$('#eDays').textContent=tot>0?(days>=365?(days/365).toLocaleString('es-CR',{maximumFractionDigits:1})+' años':Math.round(days)+' días'):'—';
+$('#eSub').textContent=`Consumo total: ${tot.toLocaleString('es-CR',{maximumFractionDigits:2})} mAh por día · ${Math.round(days).toLocaleString('es-CR')} días.`;
+const mx=Math.max(...parts.map(p=>p[1]),0.0001);$('#eBars').innerHTML=parts.map(p=>`<div class="hb"><span>${p[0]}</span><div class="bar ${p[1]===mx?'r':'k'}" style="width:${p[1]/mx*100}%"></div><span class="v">${p[1].toLocaleString('es-CR',{maximumFractionDigits:2})} mAh</span></div>`).join('')};
+EF.forEach(f=>$('#e_'+f[0]).addEventListener('input',calcE));
+$('#eReset').addEventListener('click',()=>{EF.forEach(f=>$('#e_'+f[0]).value=f[3]);calcE()});
+calcE();
+
+$('#tPay').innerHTML=rows([['0','Versión','1','—'],['1','Banderas','bit 0 agua · 1 error aire · 2 error temp. agua · 3 error nivel · 4 latido · 5 condensación','—'],['2–3','Temperatura del aire','°C × 100, entero con signo','0x8000'],['4–5','Humedad relativa','% × 100','0xFFFF'],['6–7','Temperatura del agua','°C × 100, entero con signo','0x8000'],['8–9','Profundidad del agua','mm','0xFFFF'],['10–11','Batería','mV','—'],['12–13','Huevos contados','conteo (módulo de cámara)','0xFFFF']]);
+
+/* ---------- solicitud de fondos ---------- */
+$('#tAnx').innerHTML=rows([['Resumen ejecutivo de una página','Listo (Kit de arranque, documento 2)','Líder técnico'],['Protocolo del piloto','Versión 0.1 lista; falta revisión del consejo','Director científico'],['Presupuesto detallado','Estimación lista; faltan cotizaciones','Alianzas'],['Carta de apoyo del Área Rectora de Salud','Pendiente: pedirla en la primera reunión','Alianzas'],['Carta de apoyo de la UTN (aval institucional)','Pendiente','Director científico'],['Acuerdo municipal de instalación','Pendiente','Alianzas'],['Currículos del equipo','Pendiente','Cada integrante'],['Artículo corregido o preimpresión','Abstract corregido listo; falta texto completo','Líder técnico'],['Evidencia del prototipo (fotos, video, repositorio)','Disponible del prototipo 1.0','Líder técnico']]);
+const FD=[
+['Propuesta base en español',`TÍTULO
+VEMAT 2.0: vigilancia de bajo costo de criaderos crípticos de Aedes en alcantarillado pluvial — piloto de validación en Cañas y Carmona, Guanacaste
+
+INSTITUCIÓN PROPONENTE
+Universidad Técnica Nacional, Sede de Guanacaste (Cañas). Aliados: Área Rectora de Salud de Cañas y de Nandayure (Ministerio de Salud) y Municipalidad de Cañas (cartas de apoyo en trámite).
+
+MONTO SOLICITADO Y DURACIÓN
+Unos 21 000 USD (₡ ________ al tipo de cambio del día) · 14 meses.
+
+1. PROBLEMA
+Costa Rica acumula 8 673 casos de dengue a la semana epidemiológica 46 de 2026, 75 % más que en el mismo periodo de 2025; Guanacaste registra 1 432 (Ministerio de Salud). En el distrito de Carmona, el Área Rectora de Nandayure documentó en 2024 que los casos se agrupan cerca de las salidas del alcantarillado pluvial. Estos criaderos son de difícil acceso y la vigilancia manual los revisa poco: cuando se detectan, la transmisión ya comenzó.
+
+2. SOLUCIÓN
+Un nodo de bajo costo (120–220 USD) que se instala bajo la rejilla pluvial y detecta presencia de agua y su temperatura, con contexto de temperatura y humedad del aire y, en su versión completa, conteo automático de huevos en una ovitrampa con cámara. Transmite por LoRaWAN, funciona con batería hasta unos dos años y solo envía datos cuando algo cambia. La plataforma entrega una alerta al Área Rectora con un protocolo de respuesta de 72 horas acordado con el Ministerio.
+
+3. INNOVACIÓN
+• Se enfoca en el punto ciego de la vigilancia: los criaderos crípticos del alcantarillado.
+• Mide la condición necesaria del criadero (agua) y no solo el clima, y se valida contra ovitrampas, el estándar del Ministerio.
+• Su costo y su bajo consumo lo hacen viable para municipalidades de la región.
+• Será abierto (software Apache 2.0 y hardware CERN-OHL-S) con marca protegida, para que otros países lo adopten.
+
+4. ESTADO ACTUAL
+Software completo (nodo, API, base de datos, panel, alertas) probado en laboratorio con datos emulados. Firmware de la versión 2.0 escrito. Falta la validación de campo: es el objeto de este financiamiento.
+
+5. OBJETIVOS Y PLAN
+Piloto de 12 meses con 20 alcantarillas instrumentadas y 10 de control, con ovitrampas semanales como referencia (ver protocolo adjunto).
+Fase 0–1 (meses 1–3): permisos, construcción y prueba de 5 nodos, selección de puntos.
+Fase 2 (meses 4–12): operación de 20 nodos y del protocolo de respuesta.
+Fase 3 (meses 13–14): análisis, informe al Ministerio y manuscrito científico.
+
+6. INDICADORES DE ÉXITO
+Correlación con huevos en ovitrampa ≥ 0,30 · sensibilidad ≥ 80 % · valor predictivo positivo ≥ 60 % · anticipación ≥ 14 días · alertas atendidas en 72 h ≥ 70 % · disponibilidad ≥ 95 % · costo ≤ 150 USD por nodo-año.
+
+7. PRESUPUESTO (USD, estimación)
+Trabajo de campo y estipendios 6 000 · Nodos (20) 4 000 · Propiedad intelectual 3 000 · Publicación de acceso abierto 2 500 · Contingencia 1 900 · Ovitrampas y laboratorio 1 500 · Repuestos 900 · Gateways (2) 600 · Nube 600 · Total ≈ 21 000.
+
+8. EQUIPO
+Director científico: ________ · Líder técnico: ________ · Hardware y campo: ________ · Datos: ________ · Alianzas: ________ · Asesoría: Área Rectora de Salud, INCIENSA (por confirmar).
+
+9. RIESGOS Y MITIGACIÓN
+Daño o robo de nodos → caja IP68, anclaje, 20 % de repuestos. Falta de asociación con ovitrampas → regla de detención al mes 6 y publicación del resultado. Baja respuesta a alertas → protocolo co-diseñado y enlace designado. Cobertura de radio → prueba de cobertura antes de instalar.
+
+10. SOSTENIBILIDAD Y ESCALAMIENTO
+Si el piloto cumple, se propone a la Región Chorotega un despliegue de 100 nodos y a la OPS un segundo país. Modelo de vigilancia como servicio para municipalidades, con precio anual por nodo.
+
+11. RESULTADOS ESPERADOS
+Evidencia publicada sobre la utilidad (o no) de vigilar criaderos de alcantarilla con sensores; un protocolo de respuesta adoptado por el Área Rectora; diseño abierto replicable.`],
+['Concept note in English (Grand Challenges Canada – Nexa, UNICEF Venture Fund)',`VEMAT 2.0 — Low-cost surveillance of cryptic Aedes breeding sites in storm drains
+Universidad Técnica Nacional, Guanacaste, Costa Rica
+
+THE PROBLEM
+Dengue is surging in Costa Rica: 8,673 cases by epidemiological week 46 of 2026, 75% more than the same period of 2025, with 1,432 in Guanacaste (Ministry of Health). Local health authorities in Nandayure found in 2024 that cases cluster near storm-drain outlets. These cryptic breeding sites are hard to inspect, so outbreaks are usually detected only after transmission has started. Climate change and the forecast El Niño for 2027 are expected to widen this gap.
+
+OUR INNOVATION
+A solar-free, battery-powered sensor node (USD 120–220) installed under storm-drain grates. It detects standing water and water temperature, the necessary conditions for larval development, adds air temperature and humidity as context and, in its full version, counts eggs automatically in a camera-equipped ovitrap. Data travel over LoRaWAN; the node transmits only when conditions change, giving an estimated two-year battery life. Alerts reach the local Health Area with a 72-hour response protocol co-designed with the Ministry of Health. Hardware and software will be open (CERN-OHL-S, Apache 2.0) so health systems in other countries can adopt and manufacture it.
+
+WHERE WE ARE
+The full software stack has been tested in the laboratory with emulated data. Version 2.0 firmware is written. We have not yet shown that the system detects breeding sites: this grant funds that proof.
+
+WHAT WE WILL DO (14 months)
+A field pilot with 20 instrumented and 10 control storm drains in Cañas and Carmona, using weekly ovitraps as the reference standard. A pre-registered analysis plan with explicit success and stopping criteria: correlation with ovitrap egg counts ≥ 0.30, sensitivity ≥ 80%, positive predictive value ≥ 60%, lead time ≥ 14 days, alerts acted upon within 72 hours ≥ 70%, cost ≤ USD 150 per node-year. A negative result will also be published.
+
+WHY IT MATTERS FOR CLIMATE AND HEALTH
+Warmer temperatures and erratic rainfall extend Aedes seasons and push dengue into new areas. Health systems need early, affordable signals from the places where mosquitoes actually breed. If validated, VEMAT gives municipalities and ministries an open, low-cost tool to act before cases rise.
+
+PATH TO SCALE
+Pilot → Chorotega region (100 nodes) → second country with PAHO technical cooperation → evidence submitted to the WHO Global Arbovirus Initiative and registration as a Digital Public Good.
+
+BUDGET REQUESTED
+About USD 21,000 for the pilot (equipment, fieldwork, open-access publication, IP protection of the brand).
+
+TEAM AND PARTNERS
+Universidad Técnica Nacional (lead), Ministry of Health Health Areas of Cañas and Nandayure, Municipality of Cañas (letters of support in progress).
+Contact: ________________`]];
+$('#fundDocs').innerHTML=FD.map((d,i)=>`<h3>${esc(d[0])}</h3><button class="copy" type="button" data-fd="${i}">Copiar</button><pre>${esc(d[1])}</pre>`).join('');
+document.querySelectorAll('[data-fd]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(FD[+b.dataset.fd][1]);b.textContent='Copiado'}catch(e){b.textContent='Seleccione el texto y copie'}setTimeout(()=>b.textContent='Copiar',2000)}));
+
+$('#src').innerHTML=SRC.map(s=>`<li><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join('')+'<li>Artículo analizado: Hernández García C., «VEMAT – Vigilancia Ecológica de Mosquitos con Asistencia Tecnológica», UTN Guanacaste (PDF del póster).</li>';
+
+/* ---------- gráficos SVG ---------- */
+const svgCR=$('#chCR');
+const drawCR=()=>{const W=svgCR.clientWidth,H=svgCR.clientHeight;if(!W)return;const m={l:44,r:W<520?52:70,t:16,b:34};const iw=W-m.l-m.r,ih=H-m.t-m.b;const mx=500;const X=i=>m.l+i/(y26.length-1)*iw,Y=v=>m.t+ih-v/mx*ih;
+let g='';[0,100,200,300,400,500].forEach(v=>{g+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--steel)" stroke-width="1"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`});
+const step=W<520?10:5;for(let i=0;i<y26.length;i+=step){g+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle">SE ${i+1}</text>`}
+const path=a=>a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('');
+const area=path(y26)+`L${X(y26.length-1)} ${Y(0)}L${X(0)} ${Y(0)}Z`;
+g+=`<path d="${area}" fill="var(--red)" opacity=".12"/><path d="${path(y25)}" fill="none" stroke="var(--sky)" stroke-width="2.5"/><path d="${path(y26)}" fill="none" stroke="var(--red)" stroke-width="3"/>`;
+const L=y26.length-1;g+=`<circle cx="${X(L)}" cy="${Y(y26[L])}" r="4" fill="var(--red)"/><text x="${X(L)+8}" y="${Y(y26[L])+4}" style="fill:var(--red);font-weight:600">2026</text><text x="${X(L)+8}" y="${Y(y25[L])+4}">2025</text>`;
+const pk=y26.indexOf(Math.max(...y26));g+=`<text x="${X(pk)-6}" y="${Y(y26[pk])-8}" text-anchor="end" style="fill:var(--ink)">${y26[pk]} casos en SE ${pk+1}</text>`;
+svgCR.innerHTML=g};
+const roCR=new ResizeObserver(drawCR);roCR.observe(svgCR);
+
+const svgA=$('#chArch');
+const drawArch=()=>{const W=svgA.clientWidth,H=svgA.clientHeight;if(!W)return;const nodes=[['Alcantarilla','ovitrampa con cámara, agua, aire'],['Nodo VEMAT','conteo de huevos en el borde'],['Gateway LoRaWAN','techo UTN o municipalidad'],['Plataforma','series de tiempo + índice de riesgo'],['Área Rectora','alerta con protocolo de 72 h']];const n=nodes.length;const bh=Math.min(62,(H-20)/n-18);const gap=(H-n*bh)/(n);const bw=Math.min(W-20,380);const x=(W-bw)/2;let g='';nodes.forEach((d,i)=>{const y=gap/2+i*(bh+gap);const hot=i===4;g+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="12" fill="${hot?'#1c2f66':'var(--panel)'}" stroke="${hot?'#1c2f66':'var(--steel)'}" stroke-width="1.5"/><text x="${x+14}" y="${y+bh/2-3}" style="fill:${hot?'#fff':'var(--ink)'};font-weight:600;stroke:none;font-size:15px">${d[0]}</text><text x="${x+14}" y="${y+bh/2+15}" style="fill:${hot?'#fff':'var(--mute)'};stroke:none">${d[1]}</text>`;if(i<n-1){const y1=y+bh,y2=y+bh+gap;g+=`<line x1="${W/2}" x2="${W/2}" y1="${y1+2}" y2="${y2-8}" stroke="var(--sky)" stroke-width="3"/><path d="M${W/2-6} ${y2-10}L${W/2} ${y2-2}L${W/2+6} ${y2-10}Z" fill="var(--sky)"/>`}});svgA.innerHTML=g};
+const roA=new ResizeObserver(drawArch);roA.observe(svgA);
+
+const UP=[99,98,97,99,96,93,99,98,88,97,99,95,98,99,91,97,98,99,96,94];
+const svgU=$('#chUp');
+const drawUp=()=>{const W=svgU.clientWidth,H=svgU.clientHeight;if(!W)return;const m={l:34,r:8,t:12,b:26};const iw=W-m.l-m.r,ih=H-m.t-m.b;const lo=80,hi=100;const bw=iw/UP.length;const Y=v=>m.t+ih-(v-lo)/(hi-lo)*ih;let g='';[80,90,95,100].forEach(v=>{g+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--steel)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`});UP.forEach((v,i)=>{g+=`<rect x="${m.l+i*bw+2}" y="${Y(v)}" width="${Math.max(2,bw-4)}" height="${Y(lo)-Y(v)}" fill="${v<95?'var(--red)':'var(--fill)'}" rx="3"/>`});g+=`<text x="${m.l}" y="${H-6}">Nodos 1 a 20 · rojo: por debajo de la meta de 95 %</text>`;svgU.innerHTML=g};
+const roU=new ResizeObserver(drawUp);roU.observe(svgU);
+
+/* ---------- navegación por hash ---------- */
+const views=['resumen','pendientes','refutacion','rediseno','plan','pi','equipo','indicadores','contactos','fondos','kit','protocolo','firmware','solicitud','ia','fuentes'];
+const show=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'resumen';views.forEach(k=>{$('#v-'+k).classList.toggle('on',k===v)});document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});};
+window.addEventListener('hashchange',()=>{show();window.scrollTo(0,0)});
+show();
+}
+</script>
+</body>
+</html>
